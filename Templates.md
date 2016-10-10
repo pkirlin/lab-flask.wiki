@@ -6,6 +6,7 @@ It is a big pain to write HTML code and Python code in the same file.  This is e
 
 - Inside your app folder, make a sub-folder called `templates`.  It must be called this.  
 - In Spyder, create an HTML file called `main.html`.  Add the following code:
+
 ```html
 <html>
   <head>
@@ -13,7 +14,7 @@ It is a big pain to write HTML code and Python code in the same file.  This is e
   </head>
 <body>
   <h1>What time is it?</h1>
-  The current time is: 
+  The current time is: {{timestring}}
 </body>
 </html>
 '''
