@@ -108,7 +108,14 @@ to a different name if desired later.
 - The HTML from the template contains a form that is presented to the user.  The user fills in the value for the field
 and clicks Submit.
 - A second request to the server begins, again with the route `/random`.  However, in this second request, we are submitting
-via POST, *and* we are submitting form data.
+via POST, *and* we are submitting form data.  Specifically, each item in the form is turned into a variable/value pair that
+will appear in the `request.form` variable in Python.  Notice that in the HTML form, the input field has a specifies
+`name="upperlim"`.  That means, `request.form` (a Python dictionary) will contain an entry form the key `upperlim`.
+- [Python:] We run `pick_random()` again.  This time, however, there is a key called `upperlim` in the `request.form`
+dictionary, so we skip to the else part of the code.  We create a Python variable called `upper` (again, there is no rule
+that Python variables have to have the same names as the form variables), and cast it to an int.  Notice this is just like
+saying `int(input(...))` in Python when we want the user to type something in and it must be an integer.
+
 
 
 
