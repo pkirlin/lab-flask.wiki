@@ -115,7 +115,190 @@ will appear in the `request.form` variable in Python.  Notice that in the HTML f
 dictionary, so we skip to the else part of the code.  We create a Python variable called `upper` (again, there is no rule
 that Python variables have to have the same names as the form variables), and cast it to an int.  Notice this is just like
 saying `int(input(...))` in Python when we want the user to type something in and it must be an integer.
+- [Python:] We generate a random integer `n` in Python and call `render_template`, passing the value of `n` 
+as the value of the keyword argument `number`.
+- [HTML:] The `random.html` template starts generating again.  This time the `if` statement is false, because `number` is
+defined.  So we run the `else` part and print out our random number.
 
+Whew!  This was a lot of work to follow.  But hopefully it makes sense.  
 
+## Errors in forms
 
+Flask does not do input validation, just as Python doesn't (at least not automatically).  Try submitting the form with a blank entry, or with text instead of numbers, or a decimal point.  You will get the same `ValueError: invalid literal for int() with base 10` error you probably remember from CS141.
+
+# You try it
+
+Edit your HTML template and the Python code so the user can pick the upper and lower bounds on the random number.
+
+Check your answer below when you're done.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+```html
+<html>
+  <head>
+    <title>Random</title>
+  </head>
+<body>
+  <h1>Random numbers are fun!</h1>
+  {% if number is not defined %}
+    <form action="{{ url_for('pick_number') }}" method="post">
+    Pick a lower limit: <input type="text" name="lowerlim"><br>
+    Pick an upper limit: <input type="text" name="upperlim"><br>
+    <input type="submit" value="Generate Number">
+    </form>
+  {% else %}
+    Your random number is: {{number}}.<br>
+    As a reminder, your desired range was [{{low}}, {{high}}].
+  {% endif %}
+</body>
+</html>
+```
+
+```
+from flask import Flask, render_template, request
+import random
+app = Flask(__name__)
+
+@app.route('/')
+def hello_world():
+    return 'Hello, World!'
+    
+@app.route("/random", methods=['get', 'post'])
+def pick_number():
+  if "upperlim" not in request.form:
+    return render_template("random.html")
+  else:
+    upper = int(request.form['upperlim'])
+    lower = int(request.form['lowerlim'])
+    n = random.randint(lower, upper + 1)
+    return render_template("random.html", number=n, low=lower, high=upper)
+```
 
