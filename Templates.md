@@ -150,7 +150,7 @@ You will need to `import random` and then call `random.randint(1, 10)`.
 
 ```python
 @app.route("/random")
-def rando():
+def generate_number():
   n = random.randint(1, 10)
   return render_template("random.html", number=n)
 ```
