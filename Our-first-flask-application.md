@@ -46,4 +46,10 @@ should see your new application!
 ## How does this all work?
 
 A regular Python program is typically run from start to finish once. If you want to run it again, you must execute it a second time.  A flask application works differently, because it is designed to run a website, which doesn't really have a "start" or an "end," unless you count when you start the webserver and when you stop it.  Instead, a Flask app is designed
-around a collection of /routes/.  Each route is connected both to a website URL and a Python function.  When you type `flask run`, you are starting up a basic webserver on your local computer and linking it to the Flask app specified.  
+around a collection of /routes/.  Each route is connected both to a website URL and a Python function.  When you type `flask run`, you are starting up a basic webserver on your local computer and linking it to the Flask app specified.  When you visit the `localhost:5000` URL, your browser contacts the webserver running on your own computer (always known as `localhost`) on port 5000 (normally web requests run on port 80, but for testing purposes, the default Flask uses is 5000).  Websites always default to a URL of `/`, so that's the route that the Flask app looks for, and the associated
+Python function is run, and the string "Hello world!" comes back.
+
+## Adding a second route
+
+- Go back to Spyder and add a second route to your program:
+- Below the `hello_world` function, add a new route called 
