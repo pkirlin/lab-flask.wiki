@@ -16,5 +16,9 @@ def hello_world():
 ```
     
 - Let's go through this line by line.
-- Line 1: This imports the flask package.
-- Line 2: This makes a new flask application and puts it into the `app` variable.
+  - Import the flask package.
+  - Make a new flask application and put it into the `app` variable.
+  - We create a new route using the `@app.route` syntax.  This special syntax is called a /decorator/ in Python.
+This route decorator associates a URL (in this case, the root of the site, `/`) with a
+Python function that will be run whenever that URL is accessed.  Any function connected via the route decorator must
+`return` a string with HTML code.  In this case, the HTML code has no tags, so it's very simple.
