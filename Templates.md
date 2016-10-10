@@ -17,6 +17,6 @@ It is a big pain to write HTML code and Python code in the same file.  This is e
   The current time is: {{timestring}}
 </body>
 </html>
-'''
+```
 
 So inside your `first` app folder, you should now have a file called `sample.py`, the `templates` subfolder, and then 
