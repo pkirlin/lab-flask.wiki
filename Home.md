@@ -1,1 +1,3 @@
-Welcome to the lab-flask wiki!
+Flask Lab
+
+- [Forms in Flask](https://github.com/pkirlin/lab-flask/wiki/Forms-in-Flask)
