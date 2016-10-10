@@ -363,7 +363,7 @@ Check your answer below when you're done.
 </html>
 ```
 
-```
+```python
 from flask import Flask, render_template, request
 import random
 app = Flask(__name__)
