@@ -90,6 +90,6 @@ the `return` line.
 
 ## Test yourself
 
-Add a third route to your webpage that when loaded, will output the numbers 1 through 10 using a for loop to a webpage.
+Add a third route to your webpage that when loaded, will create a webpage with the numbers 1 through 10 using a `for` loop. 
 Remember, you can't do this with `print()`!  Furthermore, you can't call `return` more than once, so you'll need to use
 string concatenation.
