@@ -43,6 +43,9 @@ flask run
 - Your flask app starts running.  To see what it does, open a web browser and navigate to `http://localhost:5000`. You
 should see your new application!
 
+## Stopping a Flask app
+When you want to stop a Flask app, go back to the command line (where you started the application) and press Control-C.
+
 ## How does this all work?
 
 A regular Python program is typically run from start to finish once. If you want to run it again, you must execute it a second time.  A flask application works differently, because it is designed to run a website, which doesn't really have a "start" or an "end," unless you count when you start the webserver and when you stop it.  Instead, a Flask app is designed
@@ -52,4 +55,15 @@ Python function is run, and the string "Hello world!" comes back.
 ## Adding a second route
 
 - Go back to Spyder and add a second route to your program:
-- Below the `hello_world` function, add a new route called 
+- At the top of your program import the time package by adding `import time`.
+- At the end of your program, add the following:
+
+```python
+@app.route('/time')
+def get_time():
+  now = time.gmtime()
+  timestring = time.strftime("%Y-%m-%d %H:%M:%S", now)
+  beginning = "<html><body><h1>The time is: "
+  ending = "</h1></body></html>"
+  return beginning + timestring + ending
+```
