@@ -1,4 +1,4 @@
-# Using forms with flask
+# Using forms with Flask
 
 So far we have no way to get any input from the user.  We can't use Python's `input()` function because that is tied
 to the keyboard or standard input.  What we will do is use HTML forms to display fields that the user can type into.
@@ -21,3 +21,10 @@ and hand it in (Request #2).  The person behind the desk then response in an app
 The second complication is that HTTP (Hypertext Transfer Protocol), the set of standards that web browsers and web servers use to talk to each other, is *stateless*.  That means that by default, when your web browser makes multiple requests of a web server, there is no way to maintain a set of variables automatically between the first and second request-response cycles.  It's like having a conversation with a person where you have to constantly remind them the subject that you are talking about.  
 
 There are a number of technologies that have been developed to get around this problem (cookies is the best known one), and we will see how to use them later.  For now, just remember that every time you want to send information to the web server, it will have forgotten any previous information you sent.
+
+## Our first form
+
+We will see how to create a form that lets the user generate random numbers between 1 and a number they choose.
+
+First we will create the HTML template.  Make a new HTML template or edit your old one:
+
