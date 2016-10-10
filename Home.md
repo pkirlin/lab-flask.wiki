@@ -1,4 +1,5 @@
 Flask Lab
-- [Setting-up-Anaconda-and-Spyder](Setting-up-Anaconda-and-Spyder)
-- [Our first Flask app](Our-first-Flask-application)
-- [Forms in Flask](Forms-in-Flask)
+- [Setting up Anaconda and Spyder](setup)
+- [Our first Flask application](firstapp)
+- [Templates](templates)
+- [Forms]](Forms)
