@@ -48,5 +48,6 @@ for those variables that you passed to the function.
 - The syntax for passing Python values or variables to the HTML template uses something called /keyword arguments/.  This
 syntax is actually a part of Python, though we don't use it in CS141.  Normally, we call functions using /positional arguments/, which means the parameter variables in the called function are assigned left-to-right from the values given
 in the calling function.  Python allows you to add keyword arguments to send extra information to a function.
-In the template engine, we use the syntax <tt><i>keyword=value</i></tt>
-- **Note:** The names of the HTML variables and the Python variables do not have to be the same!  In this case they are, which is why we used the syntax `timestring=timestring`.  If we wanted to, we could have said `timestring=
+In the template engine, we use the syntax <tt><i>variable=value</i></tt>, which creates a variable in the HTML template with the specified name, and the value of this variable will be the specified value.  You can use literal values, Python variables, or arbitrary expressions as the values.
+- **Note:** The names of the HTML variables and the Python variables do not have to be the same!  In this case they are, which is why we used the syntax `timestring=timestring`.  If we wanted to, we could have said `timestring="three thirty"`
+or `timestring=a + b`, provided `a` and `b` were string variables we could concatenate.
