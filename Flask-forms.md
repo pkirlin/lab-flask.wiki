@@ -95,7 +95,20 @@ All you should remember for this tutorial is that the default HTTP method is GET
 Let's break this down in the order that the browser and server talk to each other.
 
 - When you visit `http://localhost:5000/random`, Python runs `pick_number()`, because that's the function connected to the
-`/random' route. 
+`/random` route. 
+- [Python:] Inside `pick_number()`, if a form has been submitted, then there is a special variable called `request.form` that holds all the information the user typed into the form.  However, the form hasn't been submitted yet, so this variable is not defined, so the `random.html` template is rendered with no additional variables.
+- [HTML:] Now the template starts generating.  Notice the template now has an `if` statement!  Yes, this is possible!
+The syntax is similar to Python, but slightly different.
+- Since no additional information was sent to the template, there is no variable called `number`, so the if statement is
+true, so the first part of the `if` is generated, and the second part is skipped.
+- The `action` parameter for the HTML form specifies the URL that should receive the information in the form.  In this case,
+we use the special function `url_for` to automatically generate the URL connected to the `pick_number` function, which 
+in this case, is `/random`.  You should always use `url_for` to generate these URLs, this way you can easily change the route
+to a different name if desired later.
+- The HTML from the template contains a form that is presented to the user.  The user fills in the value for the field
+and clicks Submit.
+- A second request to the server begins, again with the route `/random`.  However, in this second request, we are submitting
+via POST, *and* we are submitting form data.
 
 
 
