@@ -47,7 +47,8 @@ First we will create the HTML template.  Make a new HTML template or edit your o
 </html>
 ```
 
-Edit your Python code to change the random route:
+Edit your Python code.  First change the Flask import line to `from flask import Flask, render_template, request`.
+Next, change the random route:
 
 ```python
 @app.route("/random", methods=['get', 'post'])
