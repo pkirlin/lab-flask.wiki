@@ -48,9 +48,13 @@ When you want to stop a Flask app, go back to the command line (where you starte
 
 ## How does this all work?
 
-A regular Python program is typically run from start to finish once. If you want to run it again, you must execute it a second time.  A flask application works differently, because it is designed to run a website, which doesn't really have a "start" or an "end," unless you count when you start the webserver and when you stop it.  Instead, a Flask app is designed
+- A regular Python program is typically run from start to finish once. If you want to run it again, you must execute it a second time.  
+- A flask application works differently, because it is designed to run a website, which doesn't really have a "start" or an "end," unless you count when you start the webserver and when you stop it.  Instead, a Flask app is designed
 around a collection of /routes/.  Each route is connected both to a website URL and a Python function.  When you type `flask run`, you are starting up a basic webserver on your local computer and linking it to the Flask app specified.  When you visit the `localhost:5000` URL, your browser contacts the webserver running on your own computer (always known as `localhost`) on port 5000 (normally web requests run on port 80, but for testing purposes, the default Flask uses is 5000).  Websites always default to a URL of `/`, so that's the route that the Flask app looks for, and the associated
 Python function is run, and the string "Hello world!" comes back.
+- Websites are designed to be used by multiple people simultaneously.  Every time someone requests one of your
+routes, it runs that Python function.  The result of this is that there might be many of your Python functions all running
+simultaneously, or even multiple copies of the same function running simultaneously!
 
 ## Adding a second route
 
@@ -67,3 +71,19 @@ def get_time():
   ending = "</h1></body></html>"
   return beginning + timestring + ending
 ```
+
+- Save your file.  Back in the command line, you should notice that Flask detected that the Python file changed, and so it reloaded it.
+- Back in the browser, visit `http://localhost:5000/time`.  You should see the current time.
+- The time is static in the browser, it doesn't change unless you reload the page.  Remember, when you load the page, Flask runs the `get_time()` function to get the current time, and returns it. 
+- This example illustrates how you can use HTML code as well in Flask.
+
+## Debugging
+
+When you have a bug in your app, it doesn't crash the same way a regular Python program does, because Flask tries to keep
+the webserver running at all costs.  If you have turned debugging on (with the FLASK_DEBUG) setting, then errors will
+appear in the web browser.  
+
+Try this:
+- Make an intentional syntax error in your code.  For instance, in the `time` route, try removing a plus sign on
+the `return` line.
+- Save the Python file, then reload the time webpage.  You should see the error at the top of the webpage.
