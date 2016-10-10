@@ -13,7 +13,7 @@ It is a big pain to write HTML code and Python code in the same file.  This is e
   </head>
 <body>
   <h1>What time is it?</h1>
-  The current time is: {{timestring}}
+  The current time is: 
 </body>
 </html>
 '''
