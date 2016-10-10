@@ -129,6 +129,7 @@ Flask does not do input validation, just as Python doesn't (at least not automat
 # You try it
 
 Edit your HTML template and the Python code so the user can pick the upper and lower bounds on the random number.
+If you get that, try making it so the page that prints the random number also prints the lower and upper bounds the user put into the form.
 
 Check your answer below when you're done.
 
@@ -149,26 +150,6 @@ Check your answer below when you're done.
 .
 .
 
-.
-
-.
-
-.
-
-.
-
-.
-
-.
-
-.
-.
-
-.
-
-.
-
-.
 
 .
 
