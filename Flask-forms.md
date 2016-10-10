@@ -64,8 +64,38 @@ def pick_number():
     return render_template("random.html", number=n)
 ```
 
+Visit `http://localhost:5000/random` and give it a try!
 
+## How does this work?
 
+Before we talk about that, we need to talk about...
+
+### GET vs POST
+
+When a browser makes a request to a web server, this is usually done via either a "GET" request or a "POST" request.
+The original reasons for choosing these words are not as relevant as they used to be.  The two methods differ in how
+the browser sends information in an HTML form to a web server (if no HTML form information is being sent from the browser to the
+server, the distinction is irrelevant).
+
+In a GET request, the HTML form information is encoded as part of the URL.  If you have ever glanced at a URL and seen
+something like http://www.server.com/page.html?name=Snoopy&type=dog&friend=CharlieBrown, that happens when the user submits
+a form via GET with three HTML form variables, `name`, `type`, and `friend`.  
+
+GET requests can become problematic in a number of ways.  Some web servers limit the length that a URL can be, so it can
+be dangerous to submit the results of a long HTML form via GET, because the URL might get truncated.  Furthermore, because
+all data in the form is passed via the URL without any encryption or encoding, this is a very poor method for submitting
+any kind of sensitive information, like passwords or credit card numbers.
+
+In a POST request, the information in the HTML form is submitted separately from the URL.  The information is still part of the same request as the URL, but arrives separately.  This has advantages and disadvantages from the GET method.  The advantages are that there is typically no limit on the length of data submitted through POST, so no truncating will ever happen if there is a lot of data to submit (for example, uploading a file).  Furthermore, the data isn't part of the URL, so sensitive information isn't shown in the browser's address bar (it is still not encrypted, however, so it's not that much more secure).  The disadvantage of POST is that the results of a POST request can't be bookmarked in a browser, because a bookmark only stores a specific URL.  
+
+All you should remember for this tutorial is that the default HTTP method is GET, but we will use POST to submit forms.
+
+## Breaking down the order of events
+
+Let's break this down in the order that the browser and server talk to each other.
+
+- When you visit `http://localhost:5000/random`, Python runs `pick_number()`, because that's the function connected to the
+`/random' route. 
 
 
 
