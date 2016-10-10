@@ -88,10 +88,8 @@ Try this:
 the `return` line.
 - Save the Python file, then reload the time webpage.  You should see the error at the top of the webpage.
 
-## Input and output 
+## Test yourself
 
-Clearly, input and output in Flask work differently than what we're used to.  The Python `print()` function is not useful for sending information to a webpage, though it works very well for debugging (it prints things to the command line, so you can still use it).  
-
-Furthermore, the input() statement is 100% useless.  We certainly don't want to pause the webserver and wait for the user
-to type something in, because Python would be waiting for input from the command line, not in the web browser.
-So we need something different: forms.
+Add a third route to your webpage that when loaded, will output the numbers 1 through 10 using a for loop to a webpage.
+Remember, you can't do this with `print()`!  Furthermore, you can't call `return` more than once, so you'll need to use
+string concatenation.
