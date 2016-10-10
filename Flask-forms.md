@@ -26,5 +26,42 @@ There are a number of technologies that have been developed to get around this p
 
 We will see how to create a form that lets the user generate random numbers between 1 and a number they choose.
 
-First we will create the HTML template.  Make a new HTML template or edit your old one:
+First we will create the HTML template.  Make a new HTML template or edit your old one for `random.html`:
+
+```html
+<html>
+  <head>
+    <title>Random</title>
+  </head>
+<body>
+  <h1>Random numbers are fun!</h1>
+  {% if number is not defined %}
+    <form action="{{ url_for('pick_number') }}" method="post">
+    Pick an upper limit: <input type="text" name="upperlim">
+    <input type="submit" value="Generate Number">
+    </form>
+  {% else %}
+    Your random number is: {{number}}
+  {% endif %}
+</body>
+</html>
+```
+
+Edit your Python code to change the random route:
+
+```python
+@app.route("/random", methods=['get', 'post'])
+def pick_number():
+  if "upperlim" not in request.form:
+    return render_template("random.html")
+  else:
+    upper = int(request.form['upperlim'])
+    n = random.randint(1, upper + 1)
+    return render_template("random.html", number=n)
+```
+
+
+
+
+
 
