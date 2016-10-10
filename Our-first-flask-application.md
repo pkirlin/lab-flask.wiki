@@ -1,9 +1,9 @@
-# Your first Flask app
+# Our first Flask application
 In this first application, we will make sure Flask is working correctly.
 
-- Make a new folder somewhere to hold all your Flask applications.  Call it something like ```flask-apps```.
+- Make a new folder somewhere to hold all your Flask applications.  Call it  ```flask-apps```.
 - In that folder, make a sub-folder called ```first```.
-- Start up Spyder and create a new file called ```app.py```.
+- Start up Spyder and create a new file called ```sample.py```.
 - Inside this file, put the following code:
 
 ```python
@@ -16,9 +16,34 @@ def hello_world():
 ```
     
 - Let's go through this line by line.
-  - Import the flask package.
-  - Make a new flask application and put it into the `app` variable.
+  - We import the `Flask` object from the `flask` package.
+  - We create a new instance of the `Flask` object.  The constructor takes a string that represents the name of the application; in this case we use the special Python variable `__name__` which always contains the filename that is running.  We store the instance in the `app` variable.
   - We create a new route using the `@app.route` syntax.  This special syntax is called a /decorator/ in Python.
 This route decorator associates a URL (in this case, the root of the site, `/`) with a
 Python function that will be run whenever that URL is accessed.  Any function connected via the route decorator must
 `return` a string with HTML code.  In this case, the HTML code has no tags, so it's very simple.
+
+- Save the Python file.
+- Open a command line (Terminal on Mac, Anaconda Prompt on Windows).
+- Navigate to the folder where our app lives, which is `[something]/flask-apps/first`.  You will type something like
+`cd Desktop/flask-apps/first`.  
+- Type `flask`.  This runs the Flask program and will give you instructions on how to run the application:
+  - **On Windows**, type the following:
+```
+set FLASK_APP=sample.py
+set FLASK_DEBUG=1
+flask run
+```
+  - **On Mac**, type:
+```
+export FLASK_APP=sample.py
+export FLASK_DEBUG=1
+flask run
+```
+- Your flask app starts running.  To see what it does, open a web browser and navigate to `http://localhost:5000`. You
+should see your new application!
+
+## How does this all work?
+
+A regular Python program is typically run from start to finish once. If you want to run it again, you must execute it a second time.  A flask application works differently, because it is designed to run a website, which doesn't really have a "start" or an "end," unless you count when you start the webserver and when you stop it.  Instead, a Flask app is designed
+around a collection of /routes/.  Each route is connected both to a website URL and a Python function.  When you type `flask run`, you are starting up a basic webserver on your local computer and linking it to the Flask app specified.  
