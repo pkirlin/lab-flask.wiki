@@ -305,3 +305,4 @@ def class_picker():
     return render_template("courses.html", step="do_registration", \
       course_code=course_code, course_title=course_title)
 ```
+# Make sure you understand all this code before you continue.
