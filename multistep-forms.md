@@ -150,3 +150,21 @@ def do_random():
     n = random.randint(lower, upper + 1)
     return render_template("random.html", step="show_number", number=n)
 ```
+
+Notice how we have the same basic logic flow, but we combine all the routes and templates together.  
+
+## You try it
+
+# Create a new app with a multistep form.  This app will allow students to "register" for a single computer class.  The first step of the form will be to pick if they are registering for the Fall or the Spring semester.  Based on that decision, they should be able to pick from two different classes for each semester.  If they pick Fall, let them choose from CS 141 (Comp Sci I), CS 172 (Discrete Structures), and CS 241 (Comp Sci III).  If they pick Spring, let them choose from CS 142 (Comp Sci II), CS 231 (Computer Organization), and CS 330 (Operating Systems).
+
+Suggestions: 
+- You will have three steps in the form, just like the previous example.  Have Flask/Python send the names of the semesters and names of the three available courses as keyword variables to the HTML template as needed. 
+- Use HTML radio buttons to pick the semester and course title.  A set of radio buttons allows only one choice among them.
+For instance:
+```html
+<input type="radio" name="semester" value="fall">Fall Semester<br>
+<input type="radio" name="semester" value="spring">Spring Semester<br>
+```
+This code displays a pair of radio buttons, labeled "Fall Semester" and "Spring Semester."  Only one selection will be allowed between them because they have the same `name` parameter.  When the form containing these buttons is submitted, the selection will appear in Flask as an entry in the `request.form` dictionary.  That is, `request.form["semester"]` will
+either be the string `"fall"` or `"spring"`.
+
