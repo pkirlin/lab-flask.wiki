@@ -11,7 +11,7 @@ Create a new folder for your application.  Call it `blog`.  Under that folder, c
 Typically, Flask apps contain an initialization file called `schema.sql` that contains SQL commands that create the
 database tables needed.  Inside your `blog` folder, create a file called `schema.sql` and put the following in it:
 
-``sql
+```sql
 drop table if exists entries;
 create table entries (
   id integer primary key not null,
