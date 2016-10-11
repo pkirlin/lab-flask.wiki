@@ -214,3 +214,9 @@ def pick_number():
     n = random.randint(lower, upper + 1)
     return render_template("random.html", number=n, low=lower, high=upper, times=times+1)
 ```
+
+Note that this is not the only way you could have done this.  You could also have put `times=0` as a keyword argument
+in the first call to `render_template` instead of using a 0 explicitly in the HTML template.  You also could have not used a hidden field for `times` the first time the form is submitted, but in that case you would have had **three** sections in your Python code: 
+- one to check for the situation where the form hasn't been submitted at all, and generate the form with fields for upper and lower limit, (check would be `"upperlim" not in request.form`)
+- one to check for the situation where the form has been submitted once, (because the first submission won't have a times field), (check would be `"upperlim" in request.form and "times" not in request.form`) and
+- one to check for the situation where the form has been submitted at least twice, where both variables upperlim and times will exist.
