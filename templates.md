@@ -12,10 +12,10 @@ It is a big pain to write HTML code and Python code in the same file.  This is e
   <head>
     <title>Time</title>
   </head>
-<body>
-  <h1>What time is it?</h1>
-  The current time is: {{timestring}}
-</body>
+  <body>
+    <h1>What time is it?</h1>
+    The current time is: {{timestring}}
+  </body>
 </html>
 ```
 - Save this file as `time.html` inside the `templates` subfolder.
@@ -141,10 +141,10 @@ You will need to `import random` and then call `random.randint(1, 10)`.
   <head>
     <title>Random</title>
   </head>
-<body>
-  <h1>Random numbers are fun!</h1>
-  Your random number is: {{number}}
-</body>
+  <body>
+    <h1>Random numbers are fun!</h1>
+    Your random number is: {{number}}
+  </body>
 </html>
 ```
 
