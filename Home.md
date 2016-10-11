@@ -11,4 +11,4 @@
 ## Part 2: Adding Databases
 
 Hints and Tips:
-- [What do I do with a Bad Request error?](bad-request)
+- [Common errors and what they mean](errors)
