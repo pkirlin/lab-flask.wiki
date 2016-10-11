@@ -155,10 +155,10 @@ Notice how we have the same basic logic flow, but we combine all the routes and 
 
 ## You try it
 
-# Create a new app with a multistep form.  This app will allow students to "register" for a single computer class.  The first step of the form will be to pick if they are registering for the Fall or the Spring semester.  Based on that decision, they should be able to pick from two different classes for each semester.  If they pick Fall, let them choose from CS 141 (Comp Sci I), CS 172 (Discrete Structures), and CS 241 (Comp Sci III).  If they pick Spring, let them choose from CS 142 (Comp Sci II), CS 231 (Computer Organization), and CS 330 (Operating Systems).
+Create a new app with a multistep form.  This app will allow students to "register" for a single computer class.  The first step of the form will be to pick if they are registering for the Fall or the Spring semester.  Based on that decision, they should be able to pick from two different classes for each semester.  If they pick Fall, let them choose from CS 141 (Comp Sci I), CS 172 (Discrete Structures), and CS 241 (Comp Sci III).  If they pick Spring, let them choose from CS 142 (Comp Sci II), CS 231 (Computer Organization), and CS 330 (Operating Systems).
 
 Suggestions: 
-- You will have three steps in the form, just like the previous example.  Have Flask/Python send the names of the semesters and names of the three available courses as keyword variables to the HTML template as needed. 
+- You will have three steps in the form, just like the previous example.  Have Flask/Python send the names of the semesters and course codes of the three available courses as keyword variables to the HTML template as needed. 
 - Use HTML radio buttons to pick the semester and course title.  A set of radio buttons allows only one choice among them.
 For instance:
 ```html
@@ -168,3 +168,140 @@ For instance:
 This code displays a pair of radio buttons, labeled "Fall Semester" and "Spring Semester."  Only one selection will be allowed between them because they have the same `name` parameter.  When the form containing these buttons is submitted, the selection will appear in Flask as an entry in the `request.form` dictionary.  That is, `request.form["semester"]` will
 either be the string `"fall"` or `"spring"`.
 
+See below for solution:
+.
+
+.
+
+.
+
+.
+
+.
+
+.
+
+.
+
+.
+
+.
+
+.
+
+.
+
+.
+
+.
+
+.
+
+.
+
+.
+
+.
+
+.
+
+.
+
+.
+
+.
+
+.
+
+.
+
+.
+
+.
+
+.
+
+.
+
+```html
+<html>
+  <head>
+    <title>Class Picker</title>
+  </head>
+<body>
+  <h1>Class Picker</h1>
+  {% if step == "choose_semester" %}
+    <form action="{{ url_for('class_picker') }}" method="post">
+    Pick a semester: <br>
+    <input type="radio" name="semester" value="fall">Fall Semester<br>
+    <input type="radio" name="semester" value="spring">Spring Semester<br>
+    <input type=hidden name="step" value="choose_class">
+    <input type="submit" value="Next">
+    </form>
+  {% elif step == "choose_class" %}
+    <form action="{{ url_for('class_picker') }}" method="post">
+    Choose a class for the {{semester}} semester:<br>
+    <input type="radio" name="course_code" value="{{course1_code}}">{{course1_title}}<br>
+    <input type="radio" name="course_code" value="{{course2_code}}">{{course2_title}}<br>
+    <input type="radio" name="course_code" value="{{course3_code}}">{{course3_title}}<br>
+    <input type="hidden" name="semester" value="{{semester}}">
+    <input type="hidden" name="step" value="do_registration">
+    <input type="submit" value="Register for class">
+    </form>
+  {% elif step == "do_registration" %}
+    You are now registered for {{course_code}}: {{course_title}}.
+  {% endif %}
+</body>
+</html>
+```
+```python
+from flask import Flask, render_template, request
+import random
+app = Flask(__name__)
+
+@app.route('/')
+def hello_world():
+  return 'Hello, World!'
+    
+@app.route("/register", methods=['get', 'post'])
+def class_picker(): 
+  fall_course_codes = ["cs141", "cs172", "cs241"]
+  fall_course_titles = ["Computer Science I", "Discrete Structures", "Computer Science III"]
+  spring_course_codes = ["cs141", "cs172", "cs241"]
+  spring_course_titles = ["Computer Science II", "Computer Organization", "Operating Systems"]
+
+  # Step 1, display form to choose a semester
+  if "step" not in request.form:
+    return render_template("courses.html", step="choose_semester", )
+
+  # Step 2, accept semester from form, output form to choose class
+  elif request.form["step"] == "choose_class":
+    semester = request.form["semester"]
+
+    if semester == "fall":
+      return render_template("courses.html", step="choose_class", semester=semester, \
+        course1_code=fall_course_codes[0], course1_title=fall_course_titles[0], \
+        course2_code=fall_course_codes[1], course2_title=fall_course_titles[1], \
+        course3_code=fall_course_codes[2], course3_title=fall_course_titles[2] )
+
+    elif semester == "spring":
+      return render_template("courses.html", step="choose_class", semester=semester, \
+        course1_code=spring_course_codes[0], course1_title=spring_course_titles[0], \
+        course2_code=spring_course_codes[1], course2_title=spring_course_titles[1], \
+        course3_code=spring_course_codes[2], course3_title=spring_course_titles[2] )
+
+  # Step 3, accept semester/course name from form, display thank you message
+  elif request.form["step"] == "do_registration":
+    # real world registration code goes here...
+    semester = request.form['semester']
+    course_code = request.form['course_code']
+
+    # lookup course title so we can send it back to the form
+    if semester == "fall":
+      course_title = fall_course_titles[ fall_course_codes.index(course_code) ]
+    else:
+      course_title = spring_course_titles[ spring_course_codes.index(course_code) ]
+
+    return render_template("courses.html", step="do_registration", \
+      course_code=course_code, course_title=course_title)
+```
