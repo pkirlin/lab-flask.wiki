@@ -50,3 +50,37 @@ When creating multistep forms, one way to break up the steps is to have a differ
 </body>
 </html>
 ```
+Notice how instead of having a single HTML template handling all of the logic, we now have three templates, one for each step of the process:
+
+- `random1.html` displays the form for getting the lower limit
+- `random2.html` displays the form for getting the upper limit, along with confirmation of the lower limit
+- `random3.html` displays the final generated number
+
+Now let's look at the Flask app:
+
+```python
+from flask import Flask, render_template, request
+import random
+app = Flask(__name__)
+
+@app.route('/')
+def hello_world():
+  return 'Hello, World!'
+    
+@app.route("/random", methods=['get', 'post'])
+def random1():
+  return render_template("random1.html")
+
+@app.route("/random2", methods=['get', 'post'])
+def random2():
+  lower = int(request.form['lowerlim'])
+  return render_template("random2.html", low=lower)
+
+@app.route("/random3", methods=['get', 'post'])
+def random3():
+  print(request.form)
+  lower = int(request.form['lowerlim'])
+  upper = int(request.form['upperlim'])
+  n = random.randint(lower, upper + 1)
+  return render_template("random3.html", number=n)
+```
