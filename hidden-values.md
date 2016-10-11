@@ -110,3 +110,107 @@ their limits:
   - Increment the variable and send it back to the HTML template through a keyword argument in `render_template`.
 
 Try it out!  If you give up, look below.
+.
+
+.
+
+.
+
+.
+
+.
+
+.
+
+.
+
+.
+
+.
+
+.
+
+.
+
+.
+
+.
+
+.
+
+.
+
+.
+
+.
+
+.
+
+.
+
+.
+
+.
+
+.
+
+.
+
+.
+
+.
+
+.
+
+.
+
+.
+
+```html
+<html>
+  <head>
+    <title>Random</title>
+  </head>
+<body>
+  <h1>Random numbers are fun!</h1>  
+  <form action="{{ url_for('pick_number') }}" method="post">
+
+  {% if number is not defined %}
+    Pick a lower limit: <input type="text" name="lowerlim"><br>
+    Pick an upper limit: <input type="text" name="upperlim"><br>
+    <input type="hidden" name="times" value="0">
+    <input type="submit" value="Generate Number">
+  {% else %}
+    Your random number is: {{number}}.<br>
+    As a reminder, your desired range was [{{low}}, {{high}}].<br>
+    You have generated {{times}} random numbers.<br>
+    <input type="submit" value="Generate another number with same range.">
+    <input type="hidden" name="lowerlim" value="{{low}}">
+    <input type="hidden" name="upperlim" value="{{high}}">
+    <input type="hidden" name="times" value="{{times}}">
+  {% endif %}
+
+  </form>
+</body>
+</html>
+```
+```python
+from flask import Flask, render_template, request
+import random
+app = Flask(__name__)
+
+@app.route('/')
+def hello_world():
+    return 'Hello, World!'
+    
+@app.route("/random", methods=['get', 'post'])
+def pick_number():
+  if "upperlim" not in request.form:
+    return render_template("random.html")
+  else:
+    upper = int(request.form['upperlim'])
+    lower = int(request.form['lowerlim'])
+    times = int(request.form['times'])
+    n = random.randint(lower, upper + 1)
+    return render_template("random.html", number=n, low=lower, high=upper, times=times+1)
+```
