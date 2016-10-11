@@ -86,3 +86,67 @@ def random3():
 ```
 
 - Notice how the Flask routes are synchronized with both their corresponding function names and the HTML templates that generate them.  This can be handy to keep everything straight.  The one place the names are not synchronized is in the HTML templates themselves (see above) --- you will notice that `random1.html` passes the form information to `random2.html` which passes it to `random3.html`.  
+
+## A second method
+
+Some people don't like having separate HTML templates for each step of the form.  Similarly, some people don't like having separate Flask routes/Python functions for each separate step.  Typically, both reasons for disliking it is that usually there is some information that the three templates or routes have in common that ends up being duplicated.  For instance, notice that in all three of the HTML templates, the title is the same, as well as the h1 header.  (Note that this can also be handled with nested HTML templates, which is a separate topic.)  The Python code doesn't share much in common between the three routes, but this often changes when you add in things like opening a database.  At any rate, here is a different way of doing things that accomplishes the same result.  We will combine all three routes together into one, as well as all three HTML templates into one.  These tasks can also be done individually.
+
+Check this out:
+
+```html
+<html>
+  <head>
+    <title>Random</title>
+  </head>
+<body>
+  <h1>Random numbers are fun!</h1>
+  {% if step == "choose_lower" %}
+    <form action="{{ url_for('do_random') }}" method="post">
+    Pick a lower limit: <input type="text" name="lowerlim"><br>
+    <input type=hidden name="step" value="choose_upper">
+    <input type="submit" value="Next">
+    </form>
+  {% elif step == "choose_upper" %}
+    <form action="{{ url_for('do_random') }}" method="post">
+    Thanks, you picked {{low}}.<br>
+    Pick an upper limit: <input type="text" name="upperlim"><br>
+    <input type="hidden" name="lowerlim" value="{{low}}">
+    <input type="hidden" name="step" value="show_number">
+    <input type="submit" value="Generate">
+    </form>
+  {% elif step == "show_number" %}
+    Your random number is: {{number}}.<br>
+  {% endif %}
+</body>
+</html>
+```
+```python
+from flask import Flask, render_template, request
+import random
+app = Flask(__name__)
+
+@app.route('/')
+def hello_world():
+  return 'Hello, World!'
+    
+@app.route("/random", methods=['get', 'post'])
+def do_random(): 
+  # Note that we are not calling this function plain "random()" because random 
+  # is the name of a package we imported.  
+
+  # Step 1, display lower limit form
+  if "step" not in request.form:
+    return render_template("random.html", step="choose_lower")
+
+  # Step 2, accept lower limit from form, display upper limit
+  elif request.form["step"] == "choose_upper":
+    lower = int(request.form['lowerlim'])
+    return render_template("random.html", step="choose_upper", low=lower)
+
+  # Step 3, accept lower+upper limits from form, display random number
+  elif request.form["step"] == "show_number":
+    lower = int(request.form['lowerlim'])
+    upper = int(request.form['upperlim'])
+    n = random.randint(lower, upper + 1)
+    return render_template("random.html", step="show_number", number=n)
+```
