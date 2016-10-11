@@ -52,8 +52,8 @@ When creating multistep forms, one way to break up the steps is to have a differ
 ```
 Notice how instead of having a single HTML template handling all of the logic, we now have three templates, one for each step of the process:
 
-- `random1.html` displays the form for getting the lower limit
-- `random2.html` displays the form for getting the upper limit, along with confirmation of the lower limit
+- `random1.html` displays the form for getting the lower limit.  The form uses `url_for` to pass the submitted information to the `random2` route in Flask.
+- `random2.html` displays the form for getting the upper limit, along with confirmation of the lower limit.  Similarly to the previous page, the form passes the information along to the `random3` route.
 - `random3.html` displays the final generated number
 
 Now let's look at the Flask app:
@@ -84,3 +84,5 @@ def random3():
   n = random.randint(lower, upper + 1)
   return render_template("random3.html", number=n)
 ```
+
+- Notice how the Flask routes are synchronized with both their corresponding function names and the HTML templates that generate them.  This can be handy to keep everything straight.  The one place the names are not synchronized is in the HTML templates themselves (see above) --- you will notice that `random1.html` passes the form information to `random2.html` which passes it to `random3.html`.  
