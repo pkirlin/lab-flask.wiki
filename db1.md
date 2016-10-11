@@ -20,3 +20,15 @@ create table entries (
   content text not null
 );
 ```
+
+## Creating the empty database from the command line
+
+At the command line, type `conda install sqlite`.  This is an Anaconda command that tells anaconda to download and install the SQLite Python API and command line tools.  The tool will ask if you want to download and install these new packages; answer yes.
+
+After the installation is done, try typing `sqlite3` at the command line.  If it works, the SQLite command-line browser should start.  This program is similar to the graphical SQLite browser, but it's all text-based.  For now, type `.help` to see the various commands you can use, then type `.quit` to exit the browser and put you back on the command line.
+
+You can use the `sqlite3` command-line browser to run SQL commands from a file.  Let's do this to create our starting database.  **Make sure you are in the `blog` folder (the same folder where `schema.sql` is)** and type:
+```
+sqlite3 blog.db < schema.sql
+```
+This tells sqlite3 to open a database called blog.db (in this case, it is created new because it doesn't exist already) and run the commands in `schema.sql` on it.  The command will finish and dump you back to the command line.  Now you can try opening blog.db in your graphical SQLite browser.  If you look at the list of tables, you'll see the new entries table, though it will be empty.  Running a command like `SELECT * from entries` will work, but you won't get any results.
