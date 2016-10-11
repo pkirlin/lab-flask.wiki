@@ -82,4 +82,31 @@ def pick_number():
     return render_template("random.html", number=n, low=lower, high=upper)
 ```
 
+Make sure you understand this code before continuing below.
 
+## You try it
+
+Modify the code above so whenever a random number is generated, it also tells you how many times you have generated
+a number with those upper/lower limits in a row.  In other words, when the user first comes to the webpage, they should
+be able to enter their upper/lower limits.  Then they hit submit, it shows a random number, and also a message that says
+"You've generate 1 number."  Then they hit submit again and it shows another random number, but the message has changed to
+2.  And so on.
+
+How to do it:
+- We will use a variable called `times` in our HTML template to store the number of times a number has been generated.
+- Edit your HTML template first.  Add a hidden field to the part of the template that runs before the user has picked 
+their limits:
+```html
+<input type="hidden" name="times" value="0">
+```
+- This way, when the form is submitted for the first time, a variable called `times` is created whose value is zero.
+- In the second part of the template (the part that runs after limits have been picked), add this to the form:
+```html
+<input type="hidden" name="times" value="{{times}}">
+```
+- What this does is make it so the HTML template (1) expects Flask to send it a variable called times, and (2) the HTML template will pass the same `times` variable right back whenever the form is submitted.
+- **What you should do** is edit the Python program to make the following changes: 
+  - Make the second part of the program capture the `times` variable from the form.
+  - Increment the variable and send it back to the HTML template through a keyword argument in `render_template`.
+
+Try it out!  If you give up, look below.
