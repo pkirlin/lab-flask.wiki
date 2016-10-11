@@ -47,6 +47,9 @@ should see your new application!
 ## Stopping a Flask app
 When you want to stop a Flask app, go back to the command line (where you started the application) and press Control-C.
 
+To restart the application, type `flask run` again.  You do not need to retype the `set` or 
+`export` commands unless you close and reopen the command prompt.
+
 ## How does this all work?
 
 - A regular Python program is typically run from start to finish once. If you want to run it again, you must execute it a second time.  
