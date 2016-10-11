@@ -15,11 +15,20 @@ database tables needed.  Inside your `blog` folder, create a file called `schema
 drop table if exists entries;
 create table entries (
   id integer primary key not null,
-  date text not null,
-  title text not null,
+  date datetime not null,
+  title varchar(80) not null,
   content text not null
 );
 ```
+
+## Breaking down the sql commands.
+
+- The `DROP TABLE` command deletes a table from the database.  All data in the table is lost forever.  The `IF EXISTS`
+part makes it so we won't get an error message if the table doesn't already exist.  This command is necessary because
+the following command, `CREATE TABLE` will create the entries table from scratch.
+- The `CREATE TABLE` command creates a table in the database.  Each one of the four lines specifies an attribute in the
+table.  The first part of the line specifies the name of the attribute (e.g., id, date, title, content), the second part
+specifies the datatype
 
 ## Creating the empty database from the command line
 
