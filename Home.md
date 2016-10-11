@@ -6,4 +6,4 @@ Flask Lab
 - [Maintaining application state with hidden values](hidden-values)
 
 Hints and Tips:
-- [What do I do with a Bad Request error?][bad-request]
+- [What do I do with a Bad Request error?](bad-request)
