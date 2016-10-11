@@ -3,7 +3,8 @@ In this first application, we will make sure Flask is working correctly.
 
 - Make a new folder somewhere to hold all your Flask applications.  Call it  ```flask-apps```.
 - In that folder, make a sub-folder called ```first```.
-- Start up Spyder and create a new file called ```sample.py```.
+- Start up Spyder and create a new file called ```sample.py```.  If prompted, save it inside of 
+`first` inside of `flask-apps`.
 - Inside this file, put the following code:
 
 ```python
@@ -23,7 +24,7 @@ This route decorator associates a URL (in this case, the root of the site, `/`) 
 Python function that will be run whenever that URL is accessed.  Any function connected via the route decorator must
 `return` a string with HTML code.  In this case, the HTML code has no tags, so it's very simple.
 
-- Save the Python file.
+- Save the Python file to the `first` folder inside of `flask-apps`.
 - Open a command line (Terminal on Mac, Anaconda Prompt on Windows).
 - Navigate to the folder where our app lives, which is `[something]/flask-apps/first`.  You will type something like
 `cd Desktop/flask-apps/first`.  
