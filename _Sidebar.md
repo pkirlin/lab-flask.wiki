@@ -1,1 +1,1 @@
-Use the main wiki page to navigate.
+Use the main wiki page to navigate, not the list of pages directly above, because those are out of order.
