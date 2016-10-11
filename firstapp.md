@@ -19,7 +19,7 @@ def hello_world():
 - Let's go through this line by line.
   - We import the `Flask` object from the `flask` package.
   - We create a new instance of the `Flask` object.  The constructor takes a string that represents the name of the application; in this case we use the special Python variable `__name__` which always contains the filename that is running.  We store the instance in the `app` variable.
-  - We create a new route using the `@app.route` syntax.  This special syntax is called a /decorator/ in Python.
+  - We create a new route using the `@app.route` syntax.  This special syntax is called a *decorator* in Python.
 This route decorator associates a URL (in this case, the root of the site, `/`) with a
 Python function that will be run whenever that URL is accessed.  Any function connected via the route decorator must
 `return` a string with HTML code.  In this case, the HTML code has no tags, so it's very simple.
