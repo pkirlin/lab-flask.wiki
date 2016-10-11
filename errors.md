@@ -1,4 +1,4 @@
-# What do I do with a Bad Request error?
+## What do I do with a Bad Request error?
 
 Bad Request: The browser (or proxy) sent a request that this server could not understand.
 
@@ -9,3 +9,10 @@ If you see this error message, what this usually means is that you tried to use 
 Make sure your `templates` folder is inside the folder for your application.  In other words,
 inside of `flask-apps`, you probably have a folder with the name of your application, such as
 `first`, where your `.py` file lives.  Your `templates` folder should be inside of `first`.
+
+## ImportError: No module named [something]
+
+You ran `flask run` from the wrong directory/folder.  You should run this command from the
+folder where your Flask application (python code) lives.  
+
+To fix this, do `cd name-of-folder`.  For instance `cd /Users/myname/Desktop/flask-apps/first`.
