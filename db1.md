@@ -21,18 +21,18 @@ create table entries (
 );
 ```
 
-## Breaking down the sql commands.
+## Breaking down the sql commands
 
 - The `DROP TABLE` command deletes a table from the database.  All data in the table is lost forever.  The `IF EXISTS`
 part makes it so we won't get an error message if the table doesn't already exist.  This command is necessary because
-the following command, `CREATE TABLE` will create the entries table from scratch.
+the following command, `CREATE TABLE`, will create the entries table from scratch.
 - The `CREATE TABLE` command creates a table in the database.  Each one of the four lines specifies an attribute in the
 table.  The first part of the line specifies the name of the attribute (e.g., id, date, title, content), the second part
-specifies the datatype
+specifies the datatype (integer, datetime, varchar(80), text), and any parts after the data type are extra pieces of information.  `NOT NULL` specifies that an attribute may not be null.  `PRIMARY KEY` sets the attribute as the primary key of the table.
 
 ## Creating the empty database from the command line
 
-At the command line, type `conda install sqlite`.  This is an Anaconda command that tells anaconda to download and install the SQLite Python API and command line tools.  The tool will ask if you want to download and install these new packages; answer yes.
+At the command line, type `conda install sqlite`.  This is an Anaconda command that tells anaconda to download and install the SQLite Python API and command line tools.  If the tool tells you that sqlite is already installed, then that's fine.  The tool will ask if you want to download and install some new packages; answer yes.
 
 After the installation is done, try typing `sqlite3` at the command line.  If it works, the SQLite command-line browser should start.  This program is similar to the graphical SQLite browser, but it's all text-based.  For now, type `.help` to see the various commands you can use, then type `.quit` to exit the browser and put you back on the command line.
 
