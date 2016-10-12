@@ -51,4 +51,18 @@ And let's add a new template, `write.html`:
 </html>
 ```
 
+Let's analyze this in the order of the client/server requests.
 
+- Client requests the `/write` route.  On the server, Flask runs the `write()` function.  No form has been submitted, so there's no "step" in request.form.  We render the `write.html` template with the `compose_entry` step.
+- Over in the HTML template, we see the code for the `compose_entry` step displays a blank form.  Notice how we use a hidden field to tell the server what step to do next. The user fills out the form, presses submit, and we start another request...
+- Back on the server, Flask runs `write()` again, but now the form has been submitted, so `request.form["step"] == "add_entry"` is true.  We get our database connection, run a SQL INSERT query (explained further below), commit the results, then render the template again, but with a different step.
+- Back in the HTML template, our step is now `add_entry`, so we display a simple confirmation message.
+
+Note that at this point, you should be able to add blog entries in the web browser by going to localhost:5000/write, and they should then show up at localhost:5000/browse.  
+
+## Explanation of SQL INSERT
+
+The SQL INSERT statement syntax is (we looked at it earlier, but here it is again):
+```
+INSERT INTO [table_name] (attrib1, attrib2, ...) VALUES (val1, val2, ...)
+```
