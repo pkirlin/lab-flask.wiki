@@ -25,6 +25,17 @@ First, let's create a new HTML template (our first one for the blog!).  Inside t
 </html>
 ```
 
+To be clear, our directory structure now looks like
+```
+blog/
++-- blog.py
++-- schema.sql
++-- populate.sql
++-- blog.db (this is probably here, but technically doesn't exist until we run schema.sql)
++-- templates/
+    +-- browse.html
+```
+
 Let's also add a new route to our blog.py code:
 ```python
 @app.route("/browse")
