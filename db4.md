@@ -61,5 +61,7 @@ Inside the for loop, we mingle HTML code with variable insertions using double c
 ## You try it!
 
 Modify the HTML template so that the blog entries look like the formatting below:
+
 ![](https://raw.githubusercontent.com/pkirlin/lab-flask/master/sample-browse.png)
+
 Specifically, make the titles bold, put the date in parentheses, put the content below with a blank line in between, and separate the entries with a horizontal rule (`<hr>`).
