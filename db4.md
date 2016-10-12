@@ -99,3 +99,77 @@ Modify the HTML template so that the blog entries look like the formatting below
 ![](https://raw.githubusercontent.com/pkirlin/lab-flask/master/sample-browse.png)
 
 Specifically, make the titles bold, put the date in parentheses, put the content below with a blank line in between, and separate the entries with a horizontal rule (`<hr>`).
+
+Check below for the answer.
+
+.
+
+.
+
+
+.
+
+.
+
+
+.
+
+.
+
+
+.
+
+.
+
+
+.
+
+.
+
+
+.
+
+.
+
+
+.
+
+.
+
+
+.
+
+.
+
+
+.
+
+.
+
+
+.
+
+.
+
+```html
+<html>
+    <head>
+        <title>Browse entries</title>
+    </head>
+<body>
+    <h1>Browse entries</h1>
+    {% if entries|length > 0 %}
+        <ul>
+        {% for entry in entries %}
+            <li><b>{{ entry.title }}</b> ({{ entry.date }})
+            <p>
+            {{ entry.content }}
+            <hr>
+        {% endfor %}
+        </ul>
+    {% else %}
+        This blog is empty.
+    {% endif %}
+</body>
+</html>
+```
