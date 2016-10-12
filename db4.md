@@ -24,3 +24,12 @@ First, let's create a new HTML template (our first one for the blog!).  Inside t
 </body>
 </html>
 ```
+
+Let's also add a new route to our blog.py code:
+```python
+@app.route("/browse")
+def browse():
+    db = get_db()
+    rows = db.execute('select id, date, title, content from entries order by date')
+    return render_template('browse.html', entries=rows)
+```
