@@ -7,5 +7,69 @@ Let's get started by creating the Python code for the app.  Inside the `blog` fo
 ```
 blog/
   +--- blog.py
+  +--- schema.sql
   +--- templates/
+```
+
+Inside `blog.py`, put:
+```python
+# Blog Flask application
+
+import os
+import sqlite3
+from flask import Flask, request, render_template, g
+
+# Create the application
+app = Flask(__name__)
+
+#####################################################
+# Database handling 
+  
+def connect_db():
+    """Connects to the database."""
+    debug("Connecting to DB.")
+    conn = sqlite3.connect(os.path.join(app.root_path, 'blog.db'))
+    conn.row_factory = sqlite3.Row
+    return conn
+    
+def get_db():
+    """Opens a new database connection if there is none yet for the
+    current application context.
+    """
+    if not hasattr(g, 'sqlite_db'):
+        g.sqlite_db = connect_db()
+    return g.sqlite_db
+    
+@app.teardown_appcontext
+def close_db(error):
+    """Closes the database automatically when the application
+    context ends."""
+    debug("Disconnecting from DB.")
+    if hasattr(g, 'sqlite_db'):
+        g.sqlite_db.close()
+
+######################################################
+# Command line utilities 
+        
+def init_db():
+    db = get_db()
+    with app.open_resource('schema.sql', mode='r') as f:
+        db.cursor().executescript(f.read())
+    db.commit()
+
+@app.cli.command('initdb')
+def init_db_command():
+    """Initializes the database."""
+    print("Initializing DB.")
+    init_db()
+    
+    
+#####################################################
+# Debugging
+
+def debug(s):
+    """Prints a message to the screen (not web browser) 
+    if FLASK_DEBUG is set."""
+    if app.config['DEBUG']:
+        print(s)
 ```
