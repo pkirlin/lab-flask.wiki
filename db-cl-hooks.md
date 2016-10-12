@@ -97,3 +97,9 @@ Note that I added a `debug()` function here so you can see in the terminal when 
 Also note that Python uses triple quotes (""") for creating documentation strings.  If your function begins with a 
 triple-quoted string, that string can be automatically used in IDEs or documentation guides to show what a function does.
 
+### Command line section of the code
+
+Here we write two functions that interact with the database:
+
+- `init_db()` is called to initialize the database by running our code in `schema.sql`.  The funky syntax (the `with` part) is used to make sure we open and close `schema.sql` correctly.  `db.commit()` is used to commit the changes to the database.  This function must be always be called for any database operation that changes the database, or else the changes will not take effect.  
+
