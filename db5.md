@@ -44,7 +44,7 @@ And let's add a new template, `write.html`:
         <input type="hidden" name="step" value="add_entry">
         <input type="submit">
         </form>
-    {% elif step == "done" %}
+    {% elif step == "add_entry" %}
         Your post has been submitted.
     {% endif %}
 </body>
