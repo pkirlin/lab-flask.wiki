@@ -130,5 +130,66 @@ Furthermore, also notice that we are only inserting into the date, title, and co
 The purpose of `populate.sql` is to have some sample data in our database to get started with.  It is common to include some kind of script to automatically populate the database with some startup data for testing.
 
 **What you should do:**  To the command-line area of `blog.py,` following the model of `init_db()` and `init_db_command()`, add two functions called `populate_db()` and `populate_db_command()` that will populate the database with the sample data in `populate.sql`.  When you're all done, you should be able to run
-```flask populate```
+`flask populate`
 from the command line.
+
+Verify (using sqlite3 or the graphical SQLite browser) that your entries table now has three rows.
+
+If you get stuck, scroll down for the solution:
+.
+
+.
+
+.
+
+.
+
+.
+
+.
+
+.
+
+.
+
+.
+
+.
+
+.
+
+.
+
+.
+
+.
+
+.
+
+.
+
+.
+
+.
+
+.
+
+.
+
+.
+
+.
+
+```python
+def populate_db():
+    db = get_db()
+    with app.open_resource('populate.sql', mode='r') as f:
+        db.cursor().executescript(f.read())
+    db.commit()
+
+@app.cli.command('populate')
+def populate_db_command():
+    """Populates the database with sample data."""
+    print("Populating DB with sample data.")
+    populate_db()
+```
