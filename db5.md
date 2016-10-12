@@ -78,3 +78,61 @@ form's title and content that were submitted from the client (`[request.form['ti
 and we pass this as the second argument.
 
 When this happens, SQLite will replace the question marks with corresponding entries from the list.  This is the appropriate way to get information from a form and use it in an SQL query.  **Never** use string concatenation or Python's string variable formatting/substitution to build an SQL query and from variables taken from a web form.  This leaves you open to an SQL injection attack.  See https://xkcd.com/327/.    Using the question mark substitution strategy "sanitizes" the values in the list passed to `execute()`.
+
+## You try it
+
+Since we have two routes now, one for browsing and one for editing, it would be nice if our website had a homepage from
+which we could access both of these routes.  
+
+### Step 1
+
+Create a default route:
+```python
+@app.route("/")
+def main():
+  return render_template('main.html')  
+```
+Create a `main.html` webpage template with two hyperlinks.  One will take you go the `/browse` route, and the other
+will take you to `/write`.  Do not manually link them to localhost:5000/browse and localhost:5000/write.  Instead, use `url_for` to retrieve those URLs.
+
+Hint: use code like `<a href="{{ put something here }}">Browse entries</a>`
+
+### Step 2
+To the bottom of the browse template, add a hyperlink to this new `main.html` page you just created.  This way, after a user clicks "browse," they can go back to the homepage when they have read all the entries.  Again, use `url_for`.
+
+### Step 3
+In the `write.html` template, add a hyperlink to the homepage that *only* appears after a blog entry has been submitted.  In other words, don't display it at the same time as the blank form; only have it show up on the notification page that says "Your post has been submitted."
+
+How to do it is below:
+.
+
+.
+
+.
+
+.
+
+.
+
+.
+
+.
+
+.
+
+.
+
+.
+
+.
+
+.
+
+.
+
+.
+
+.
+
+.
+
