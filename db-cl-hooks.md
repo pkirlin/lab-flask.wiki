@@ -103,3 +103,6 @@ Here we write two functions that interact with the database:
 
 - `init_db()` is called to initialize the database by running our code in `schema.sql`.  The funky syntax (the `with` part) is used to make sure we open and close `schema.sql` correctly.  `db.commit()` is used to commit the changes to the database.  This function must be always be called for any database operation that changes the database, or else the changes will not take effect.  
 
+- `init_db_command()` just calls `init_db()`, but we link it to the command line with the `@app.cli.command('initdb')` decorator.  `cli` stands for *command-line interface*.  This allows you to let parts of your Flask app be run from the command line rather from the web browser --- very handy for testing.
+
+On the command line, type `flask initdb`.  You should see that it initializes the database by calling `init_db_command()`.
