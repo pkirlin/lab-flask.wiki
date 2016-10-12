@@ -14,8 +14,8 @@ Add the following route to your `blog.py` file.  I put it near the top, before a
 
 @app.route("/dump")
 def dump_entries():
-    conn = get_db()
-    rows = conn.execute('select id, date, title, content from entries order by date')
+    db = get_db()
+    rows = db.execute('select id, date, title, content from entries order by date')
     output = ""
     for r in rows:
         debug(str(dict(r)))
