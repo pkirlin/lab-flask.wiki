@@ -51,3 +51,6 @@ to the database, execute the query, and send the rows to `render_template`.   Th
 
 In the HTML template, notice the main logic is one big if statement.  `if entries` asks if the variable `entries` has any rows in it.  If it does, the upper part of the if block runs, and if not, the lower block runs.  Notice that the lower block just prints out a message saying the blog is empty, which makes sense.  So let's examine the upper block.
 
+The upper block makes an unordered list with `<ul>`, then starts a for loop.  Notice how the for loop in the HTML template looks almost exactly like the for loop in the dump route.  The only difference is we use a variable called entries rather than a variable called `r`.  
+
+Inside the for loop, we mingle HTML code with variable insertions using double curly braces.  The `entry` variable is a dictionary, and you can do lookups either with `entry.attribute` or `entry["attribute"]`.
