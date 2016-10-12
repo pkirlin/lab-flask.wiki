@@ -44,3 +44,6 @@ def browse():
     rows = db.execute('select id, date, title, content from entries order by date')
     return render_template('browse.html', entries=rows)
 ```
+## Breaking this all down
+
+The 
