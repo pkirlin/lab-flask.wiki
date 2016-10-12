@@ -6,7 +6,7 @@ Python already includes packages for using pretty much every major DBMS in your 
 
 Create a new folder for your application.  Call it `blog`.  Under that folder, create a subfolder called `templates` for your templates. 
 
-## Write SQL code for creating tables.
+## Write SQL code for creating tables
 
 Typically, Flask apps contain an initialization file called `schema.sql` that contains SQL commands that create the
 database tables needed.  Inside your `blog` folder, create a file called `schema.sql` and put the following in it:
@@ -41,3 +41,4 @@ You can use the `sqlite3` command-line browser to run SQL commands from a file. 
 sqlite3 blog.db < schema.sql
 ```
 This tells sqlite3 to open a database called blog.db (in this case, it is created new because it doesn't exist already) and run the commands in `schema.sql` on it.  The command will finish and dump you back to the command line.  Now you can try opening blog.db in your graphical SQLite browser.  If you look at the list of tables, you'll see the new entries table, though it will be empty.  Running a command like `SELECT * from entries` will work, but you won't get any results.
+
