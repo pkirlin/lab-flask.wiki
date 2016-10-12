@@ -77,3 +77,8 @@ def debug(s):
 Let's go through this section by section.
 
 ### What is the `g` object?
+
+Look at the `import Flask` line; we are now importing something called `g`.  What is that?
+
+Remember how multiple users may be accessing your Flask app simultaneously?  The `g` object is a place to store "global-ish" variables.  *Global variables* are the usual mechanism in programming languages to have a variable be shared among all your functions without having to explicitly pass it as an argument.  Flask applications that use databases typically want all functions to be able to share the same database connection object, to prevent having to open and close the database repeatedly.  However, if multiple users are accessing the app at once, each one needs their own database connection!  So we need some sort of variable that is a compromise between a *global variable* (which all website users would share, which we can't use for database connections), and a *local variable* (which all website users would have their own copy of, but then we have to pass it around to teach function, which gets old).  Therefore, Flask apps have a special object called `g` (for global) that allows you to store variables that are *global only to the current website user*.  In the Flask documentation, this is sometimes called the *application context.*
+
