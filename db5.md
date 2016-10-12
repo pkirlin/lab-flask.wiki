@@ -136,3 +136,181 @@ How to do it is below:
 
 .
 
+Here are all the files we have created so far:
+
+blog.py:
+```python
+# Blog Flask application
+
+import os
+import sqlite3
+from flask import Flask, request, render_template, g
+
+# Create the application
+app = Flask(__name__)
+
+####################################################
+# Routes
+
+@app.route("/")
+def homepage():
+    return render_template("home.html")
+
+@app.route("/dump")
+def dump_entries():
+    db = get_db()
+    rows = db.execute('select id, date, title, content from entries order by date')
+    output = ""
+    for r in rows:
+        debug(str(dict(r)))
+        output += str(dict(r))
+        output += "\n"
+    return "<pre>" + output + "</pre>"
+    
+@app.route("/browse")
+def browse():
+    db = get_db()
+    rows = db.execute('select id, date, title, content from entries order by date')
+    rowlist = rows.fetchall()
+    return render_template('browse.html', entries=rowlist)
+    
+@app.route("/write", methods=['get', 'post'])
+def write():
+    # Step 1, display form
+    if "step" not in request.form:     
+        return render_template('write.html', step="compose_entry")
+    
+    # Step 2, add blog post to database.
+    elif request.form["step"] == "add_entry":
+        db = get_db()
+        db.execute("insert into entries (date, title, content) values (datetime('now'), ?, ?)",
+                   [request.form['title'], request.form['content']])
+        db.commit()
+        return render_template("write.html", step="add_entry")
+
+#####################################################
+# Database handling 
+  
+def connect_db():
+    """Connects to the database."""
+    debug("Connecting to DB.")
+    conn = sqlite3.connect(os.path.join(app.root_path, 'blog.db'))
+    conn.row_factory = sqlite3.Row
+    return conn
+    
+def get_db():
+    """Opens a new database connection if there is none yet for the
+    current application context.
+    """
+    if not hasattr(g, 'db_connection'):
+        g.db_connection = connect_db()
+    return g.db_connection
+    
+@app.teardown_appcontext
+def close_db(error):
+    """Closes the database automatically when the application
+    context ends."""
+    debug("Disconnecting from DB.")
+    if hasattr(g, 'db_connection'):
+        g.db_connection.close()
+
+######################################################
+# Command line utilities 
+        
+def init_db():
+    db = get_db()
+    with app.open_resource('schema.sql', mode='r') as f:
+        db.cursor().executescript(f.read())
+    db.commit()
+
+@app.cli.command('initdb')
+def init_db_command():
+    """Initializes the database."""
+    print("Initializing DB.")
+    init_db()
+    
+def populate_db():
+    db = get_db()
+    with app.open_resource('populate.sql', mode='r') as f:
+        db.cursor().executescript(f.read())
+    db.commit()
+
+@app.cli.command('populate')
+def populate_db_command():
+    """Populates the database with sample data."""
+    print("Populating DB with sample data.")
+    populate_db()
+    
+    
+#####################################################
+# Debugging
+
+def debug(s):
+    """Prints a message to the screen (not web browser) 
+    if FLASK_DEBUG is set."""
+    if app.config['DEBUG']:
+        print(s)
+```
+
+home.html:
+```html
+<html>
+    <head>
+        <title>Blog</title>
+    </head>
+<body>
+    <h1>Blog Homepage</h1>
+    <ul>
+        <li><a href="{{ url_for('browse') }}">List all entries</a>
+        <li><a href="{{ url_for('write') }}">Write a new entry</a>
+    </ul>
+</body>
+</html>
+```
+browse.html:
+```
+<html>
+    <head>
+        <title>Browse entries</title>
+    </head>
+<body>
+    <h1>Browse entries</h1>
+    {% if entries|length > 0 %}
+        <ul>
+        {% for entry in entries %}
+            <li><b>{{ entry.title }}</b> ({{ entry.date }})
+            <p>
+            {{ entry.content }}
+            <hr>
+        {% endfor %}
+        </ul>
+    {% else %}
+        This blog is empty.
+    {% endif %}
+    <a href="{{ url_for('homepage') }}">Back to homepage</a>
+</body>
+</html>
+```
+write.html:
+```html
+<html>
+    <head>
+        <title>Browse entries</title>
+    </head>
+<body>
+    <h1>Write an entry</h1>
+    {% if step=="compose_entry" %}
+        <form action="{{ url_for('write') }}" method="post">
+        Title: <input type="text" size="30" name="title"><br>
+        Text: <textarea name="content" rows="5" cols="40"></textarea><br>
+        <input type="hidden" name="step" value="add_entry">
+        <input type="submit">
+        </form>
+    {% elif step == "add_entry" %}
+        Your post has been submitted.
+        <p>
+        <a href="{{ url_for('homepage') }}">Back to homepage</a>
+    {% endif %}
+</body>
+</html>
+```
