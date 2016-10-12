@@ -6,24 +6,18 @@ First, let's create a new HTML template (our first one for the blog!).  Inside t
 
 ```html
 <html>
-  <head>
-    <title>Browse entries</title>
-  </head>
+    <head>
+        <title>Browse entries</title>
+    </head>
 <body>
-  <h1>Browse entries</h1>
-  {% if entries %}
-  <ul>
+    <h1>Browse entries</h1>
     {% for entry in entries %}
-      <li>
         Title: {{ entry.title }}<br>
         Date: {{ entry['date'] }}<br>
-        Content: {{ entry["content"] }}<br>
+        Content: {{ entry["content"] }}<p>
+    {% else %}
+        This blog is empty.
     {% endfor %}
-  </ul>
-  {% else %}
-  This blog is empty.
-  {% endif %}
-  </ul>
 </body>
 </html>
 ```
@@ -39,24 +33,64 @@ blog/
     +-- browse.html
 ```
 
-Let's also add a new route to our blog.py code:
+Let's also add a new route to our `blog.py` code:
 ```python
 @app.route("/browse")
 def browse():
     db = get_db()
     rows = db.execute('select id, date, title, content from entries order by date')
-    return render_template('browse.html', entries=rows)
+    rowlist = rows.fetchall()
+    return render_template('browse.html', entries=rowlist)
+
 ```
 ## Breaking this all down
 
-The Flask route for `/browse` isn't all that different than `/dump`.  In some sense, it's actually simpler.  We connect
-to the database, execute the query, and send the rows to `render_template`.   The only new thing is we've never seen render_template called with a keyword argument other than a simple integer or string.  But remember `rows` is actually an iterator over SQL rows.  So how does the template handle this?  Let's flip to the HTML template and see.
+The Flask route for `/browse` isn't all that different than `/dump`, though we will move the processing of the SQL rows to the HTML template.  Here, we connect
+to the database, execute the query, turn the rows iterator into a list, and send that list to `render_template`.   The only new thing is we've never seen render_template called with a keyword argument other than a simple integer or string.
+Here, rowlist is a list of SQL rows.   So how does the template handle this?  Let's flip to the HTML template and see.
 
-In the HTML template, notice the main logic is one big if statement.  `if entries` asks if the variable `entries` has any rows in it.  If it does, the upper part of the if block runs, and if not, the lower block runs.  Notice that the lower block just prints out a message saying the blog is empty, which makes sense.  So let's examine the upper block.
+In the HTML template, notice the main logic is a for loop.  
+Inside the loop, we mingle HTML code with variable insertions using double curly braces.  The `entry` variable is a dictionary, and you can do lookups in three different ways (with a dot or with square brackets, single or double braces).  They all work the same way, just pick your favorite and stick with it.
 
-The upper block makes an unordered list with `<ul>`, then starts a for loop.  Notice how the for loop in the HTML template looks almost exactly like the for loop in the dump route.  The only difference is we use a variable called entries rather than a variable called `r`.  
+Some explanation is warranted for the `else` part after the for loop.  You may have not seen `else` attached to a for loop before.  What this means is that if the for loop never executed (there were zero entries), then the else block runs.  If the for loop runs at least once, the else block is skipped.  So we use the else block to print out a message saying the blog is empty.
 
-Inside the for loop, we mingle HTML code with variable insertions using double curly braces.  The `entry` variable is a dictionary, and you can do lookups either with `entry.attribute` or `entry["attribute"]`. Pick your favorite and stick to it.
+### Testing the empty blog case.
+To see what happens when the blog is empty, go to the command line and stop Flask with Control-C.  Then type `flask initdb` to reset the database.  Then restart Flask with `flask run`.  If you visit localhost:5000/browse, you should see the empty blog message.  Now go back to the command line and re-populate the database with `flask populate`.  Back in the web browser, reloading will bring back the list of blog entries.
+
+## Enhancing formatting
+
+We can use an unordered list to format our entries more nicely.  The HTML syntax (as a reminder) looks like
+```html
+<ul>
+  <li>first item
+  <li>second item
+  <li>third item
+</ul>
+```
+
+This will be easy to add to our template; we just need to put `<li>` in front of each blog entry inside the for loop.
+There is a caveat, however: where do we put the `<ul>` and `</ul>` tags?  We can't put them inside the for loop because then they would get printed once for every blog entry.  Instead, what we'll do is add an `if` test that detects whether the `entries` variable has any rows in it:
+```html
+<html>
+    <head>
+        <title>Browse entries</title>
+    </head>
+<body>
+    <h1>Browse entries</h1>
+    {% if entries|length > 0 %}
+        <ul>
+        {% for entry in entries %}
+            <li>Title: {{ entry.title }}<br>
+            Date: {{ entry.date }}<br>
+            Content: {{ entry.content }}<p>
+        {% endfor %}
+        </ul>
+    {% else %}
+        This blog is empty.
+    {% endif %}
+</body>
+</html>
+```
 
 ## You try it!
 
