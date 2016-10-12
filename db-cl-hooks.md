@@ -122,3 +122,13 @@ insert into entries(date, title, content) values (datetime('now', '-10 days'), '
 insert into entries(date, title, content) values (datetime('now', '-1 days'), 'I love Flask', 'I am finding Flask incredibly fun.');
 insert into entries(date, title, content) values (datetime('now', '-1 minute'), 'Databases', 'My databases class is a lot of work, but I am enjoying it.');
 ```
+
+This SQL code uses the `INSERT` SQL statement, which adds a row to a table.  You can see how it works pretty easily by looking at the code.  The only hard part is the `datetime` function, which is specific to SQLite---this function does date and time calculations; we use it here to have our blog post entries be dated 10 days ago, 1 day ago, and 1 minute ago from whenever you run the SQL statements.  
+
+Furthermore, also notice that we are only inserting into the date, title, and content attributes---we left out id!  SQLite has a special feature that if you have an `INTEGER PRIMARY KEY` attribute, that attribute can be generated for you automatically in an `INSERT` statement if you leave it out.  For those of you who are familiar with the `AUTOINCREMENT` feature from MySQL, this is very similar: http://sqlite.org/autoinc.html
+
+The purpose of `populate.sql` is to have some sample data in our database to get started with.  It is common to include some kind of script to automatically populate the database with some startup data for testing.
+
+**What you should do:**  To the command-line area of `blog.py,` following the model of `init_db()` and `init_db_command()`, add two functions called `populate_db()` and `populate_db_command()` that will populate the database with the sample data in `populate.sql`.  When you're all done, you should be able to run
+```flask populate```
+from the command line.
