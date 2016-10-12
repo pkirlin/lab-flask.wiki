@@ -89,8 +89,8 @@ which we could access both of these routes.
 Create a default route:
 ```python
 @app.route("/")
-def main():
-  return render_template('main.html')  
+def homepage():
+    return render_template('home.html')  
 ```
 Create a `main.html` webpage template with two hyperlinks.  One will take you go the `/browse` route, and the other
 will take you to `/write`.  Do not manually link them to localhost:5000/browse and localhost:5000/write.  Instead, use `url_for` to retrieve those URLs.
