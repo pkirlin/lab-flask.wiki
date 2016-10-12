@@ -94,3 +94,6 @@ Your Flask code will never call this function directly.  SQLite connection objec
 
 Note that I added a `debug()` function here so you can see in the terminal when the database is opened/closed.
 
+Also note that Python uses triple quotes (""") for creating documentation strings.  If your function begins with a 
+triple-quoted string, that string can be automatically used in IDEs or documentation guides to show what a function does.
+
