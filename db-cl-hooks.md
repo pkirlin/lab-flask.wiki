@@ -105,8 +105,20 @@ Here we write two functions that interact with the database:
 
 - `init_db_command()` just calls `init_db()`, but we link it to the command line with the `@app.cli.command('initdb')` decorator.  `cli` stands for *command-line interface*.  This allows you to let parts of your Flask app be run from the command line rather from the web browser --- very handy for testing.
 
-On the command line, type the following (Windows users will use `:
+On the command line, type the following (Windows users will use `set` instead of `export`:
 ```
+export FLASK_APP=blog.py
+export FLASK_DEBUG=1
+flask initdb
+```
+The database initializes!  **Note** that you only have to type the `export` lines once per command line session.
 
-`flask initdb`.  You should see that it initializes the database by calling `init_db_command()`.
-**Note:** If you haven't typed the `export FLASK_
+## You try it 
+
+Create a second SQL file called `populate.sql` with the following:
+
+```sql
+insert into entries(date, title, content) values (datetime('now', '-10 days'), 'First post!', 'This is my first post.  It is exciting!');
+insert into entries(date, title, content) values (datetime('now', '-1 days'), 'I love Flask', 'I am finding Flask incredibly fun.');
+insert into entries(date, title, content) values (datetime('now', '-1 minute'), 'Databases', 'My databases class is a lot of work, but I am enjoying it.');
+```
