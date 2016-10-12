@@ -26,6 +26,8 @@ def dump_entries():
 
 Notice how this route uses our `debug()` function to print things to the command-line (useful for debugging) as well as builds an output string using concatenation.  The `<pre>` tag is used in HTML for "pre-formatted" text, which means it preserves spacing and line breaks, which usually HTML ignores.  It's nice in this case for a quick piece of debugging code, which is what this dump route is.
 
+Visit http://localhost:5000/dump.  You should see the sample database entries.
+
 ## Dissecting the SQL Python functions
 
 Let's break down the `dump_entries()` function line by line.
