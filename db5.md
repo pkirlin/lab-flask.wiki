@@ -64,5 +64,17 @@ Note that at this point, you should be able to add blog entries in the web brows
 
 The SQL INSERT statement syntax is (we looked at it earlier, but here it is again):
 ```
-INSERT INTO [table_name] (attrib1, attrib2, ...) VALUES (val1, val2, ...)
+INSERT INTO table_name (attrib1, attrib2, ...) VALUES (val1, val2, ...)
 ```
+Take a look at our INSERT statement from the Flask code:
+```
+insert into entries (date, title, content) values (datetime('now'), ?, ?)
+```
+- Note that we are leaving out the "id" attribute of entries because SQLite fills it in for us automatically.  In general,
+when using SQL INSERT, if you leave out a column, SQL will either insert a NULL or the "default value" for that attribute.  When you create a table, you can optionally specify a default value other than NULL.
+- Also note that in the VALUES section, we are using two question marks in place of literal strings for title and content.
+When running a query with Python's `execute()` function, you may optionally pass a list as the second argument to this function.  The number of question marks must match the number of items in the list.  Notice how we make a list of the
+form's title and content that were submitted from the client (`[request.form['title'], request.form['content']]`)
+and we pass this as the second argument.
+
+When this happens, SQLite will replace the question marks with corresponding entries from the list.  This is the appropriate way to get information from a form and use it in an SQL query.  **Never** use string concatenation or Python's string variable formatting/substitution to build an SQL query and from variables taken from a web form.  This leaves you open to an SQL injection attack.  See https://xkcd.com/327/.    Using the question mark substitution strategy "sanitizes" the values in the list passed to `execute()`.
