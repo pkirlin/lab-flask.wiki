@@ -9,3 +9,17 @@ First, we will add a route that will simply retrieve all the rows in our entries
 Add the following route to your `blog.py` file.  I put it near the top, before all the database and command-line functions.
 
 ```python
+####################################################
+# Routes
+
+@app.route("/dump")
+def dump_entries():
+    conn = get_db()
+    rows = conn.execute('select id, date, title, content from entries order by date')
+    output = ""
+    for r in rows:
+        print(dict(r))
+        output += str(dict(r))
+        output += "\n"
+    return "<pre>" + output + "</pre>"
+```
