@@ -14,7 +14,10 @@ First, let's create a new HTML template (our first one for the blog!).  Inside t
   {% if entries %}
   <ul>
     {% for entry in entries %}
-      <li><b>{{ entry.title }}</b> ({{ entry.date }})<p>{{ entry.content }}<hr>
+      <li>
+        Title: {{ entry.title }}<br>
+        Date: {{ entry['date'] }}<br>
+        Content: {{ entry["content"] }}<br>
     {% endfor %}
   </ul>
   {% else %}
@@ -53,4 +56,10 @@ In the HTML template, notice the main logic is one big if statement.  `if entrie
 
 The upper block makes an unordered list with `<ul>`, then starts a for loop.  Notice how the for loop in the HTML template looks almost exactly like the for loop in the dump route.  The only difference is we use a variable called entries rather than a variable called `r`.  
 
-Inside the for loop, we mingle HTML code with variable insertions using double curly braces.  The `entry` variable is a dictionary, and you can do lookups either with `entry.attribute` or `entry["attribute"]`.
+Inside the for loop, we mingle HTML code with variable insertions using double curly braces.  The `entry` variable is a dictionary, and you can do lookups either with `entry.attribute` or `entry["attribute"]`. Pick your favorite and stick to it.
+
+## You try it!
+
+Modify the HTML template so that the blog entries look like the formatting below:
+![](https://raw.githubusercontent.com/pkirlin/lab-flask/master/sample-browse.png)
+Specifically, make the titles bold, put the date in parentheses, put the content below with a blank line in between, and separate the entries with a horizontal rule (`<hr>`).
