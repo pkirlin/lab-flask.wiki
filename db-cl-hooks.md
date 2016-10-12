@@ -73,3 +73,7 @@ def debug(s):
     if app.config['DEBUG']:
         print(s)
 ```
+
+Let's go through this section by section.
+
+### What is the `g` object?
