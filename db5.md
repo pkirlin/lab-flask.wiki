@@ -27,7 +27,7 @@ def write():
                    [request.form['title'], request.form['content']])
         db.commit()
         return render_template("write.html", step="add_entry")
-'''
+```
 
 And let's add a new template, `write.html`:
 ```html
@@ -37,12 +37,12 @@ And let's add a new template, `write.html`:
     </head>
 <body>
     <h1>Write an entry</h1>
-    {% if step=="addpost" %}
-        <form action="{{ url_for('write') }}" method=post>
-        Title: <input type=text size=30 name=title><br>
-        Text: <textarea name=content rows=5 cols=40></textarea><br>
-        <input type=hidden name="step" value="addpost">
-        <input type=submit>
+    {% if step=="compose_entry" %}
+        <form action="{{ url_for('write') }}" method="post">
+        Title: <input type="text" size="30" name="title"><br>
+        Text: <textarea name="content" rows="5" cols="40"></textarea><br>
+        <input type="hidden" name="step" value="add_entry">
+        <input type="submit">
         </form>
     {% elif step == "done" %}
         Your post has been submitted.
