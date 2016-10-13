@@ -28,7 +28,8 @@ Suggested steps:
 - Changing delete.html
   - Remove the second step.
   - In step 1, the only change to make is to change the "step" hidden field to "delete_entry."
-  - In step 2 (old step 3), you can change the message to say the post has been deleted.
+  - In step 2 (old step 3), change the elif part to trigger on "delete_entry" rather than "update_database".
+  - You can change the message to say the post has been deleted.
 
 That's all there is to it!  You should be able to delete entries now!  If something isn't working, use debug() statements
 liberally in your Python code to print messages to the command line.  You must explicitly wrap things in str() and use
@@ -117,7 +118,7 @@ def delete():
         return render_template("delete.html", step="delete_entry")
 ```
 delete.html:
-```
+```html
 <html>
     <head>
         <title>Delete an entry</title>
