@@ -268,7 +268,7 @@ home.html:
 </html>
 ```
 browse.html:
-```
+```html
 <html>
     <head>
         <title>Browse entries</title>
