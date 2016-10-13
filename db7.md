@@ -33,3 +33,122 @@ Suggested steps:
 That's all there is to it!  You should be able to delete entries now!  If something isn't working, use debug() statements
 liberally in your Python code to print messages to the command line.  You must explicitly wrap things in str() and use
 string concatenation.
+
+## Solution below
+
+.
+
+.
+
+.
+
+.
+
+.
+
+.
+
+.
+
+.
+
+.
+
+.
+
+.
+
+.
+
+.
+
+.
+
+.
+
+.
+
+.
+
+.
+
+.
+
+.
+
+.
+
+.
+
+.
+
+.
+
+.
+
+.
+
+.
+
+.
+
+```python
+@app.route("/delete", methods=['get', 'post'])
+def delete():
+    debug("form data=" + str(request.form))
+    
+    # Step 1, display form to select which entry to delete
+    if "step" not in request.form:
+        db = get_db()
+        rows = db.execute('select id, date, title, content from entries order by date')
+        rowlist = rows.fetchall()
+        return render_template('delete.html', step="display_entries", entries=rowlist)
+        
+    # Step 2, user has changed post, now update the DB with changes
+    elif request.form["step"] == "delete_entry":
+        db = get_db()
+        
+        # get the postID from the form
+        postid = int(request.form["postid"])
+        
+        # run our DELETE
+        db.execute("delete from entries where id=?", [postid])
+        db.commit()
+        return render_template("delete.html", step="delete_entry")
+```
+delete.html:
+```
+<html>
+    <head>
+        <title>Delete an entry</title>
+    </head>
+<body>
+    <h1>Delete an entry</h1>
+    {% if step == "display_entries" %}
+        {% if entries|length > 0 %}
+            Choose an entry to edit:
+            <form action="{{ url_for('delete') }}" method="post">
+            <table border="1">
+            <tr><td></td><td>Date</td><td>Title</td></tr>
+            {% for entry in entries %}
+                <tr><td><input type="radio" name="postid" value="{{entry.id}}"></td>
+                <td>{{ entry.date }}</td><td>{{ entry.title }}</td></tr>
+            {% endfor %}
+            </table>
+            <input type="hidden" name="step" value="delete_entry">
+            <input type="submit">
+            </form>
+        {% else %}
+            There are no entries.
+            <p>
+            <a href="{{ url_for('homepage') }}">Back to homepage</a>
+        {% endif %}
+        
+    {% elif step == "delete_entry" %}
+        Entry has been deleted.
+        <p>
+        <a href="{{ url_for('homepage') }}">Back to homepage</a>
+    {% endif %}
+</body>
+</html>
+```
