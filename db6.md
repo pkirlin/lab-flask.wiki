@@ -75,7 +75,7 @@ Modify your route as follows:
 ```python
 @app.route("/edit", methods=['get', 'post'])
 def edit():
-    debug(request.form)
+    debug("form data=" + request.form)
     # Step 1, display form to select which entry to edit
     if "step" not in request.form:
         db = get_db()
@@ -140,3 +140,34 @@ edit.html:
 </body>
 </html>
 ```
+
+Let's examine this code.
+
+- In the Flask route, for step 2, we grab the `postid` from the hidden field in the form.  (Note the `debug` code that has been added.  It helps when things start to crash!)
+- Next, we query the DB to retrieve the single post with that `postid`.  Note how since we are only retrieving one row, we
+call `fetchone()` instead of `fetchall()`.  We pass our data off to the template.
+- In the template, step 2 replicates the code from write, but we add in some extra pieces.  We use the post's existing title and content as default values for those fields so they appear already filled in.  We keep the ID as a hidden field
+because we will need to use that in step 3 to do the actual SQL UPDATE (long story short: always make sure you keep passing around the primary key).  We don't need to pass the date as a hidden field because we won't change that.
+
+## On to step 3:
+
+Before we look at the Flask or HTML code, let's examine the syntax for an SQL UPDATE:
+
+```
+UPDATE table_name
+SET attrib1=value1, attrib2=value2, ...
+WHERE some_column=some_value;
+```
+An SQL UPDATE works like a SELECT in that we include a WHERE clause to choose only certain rows from a specific table.  After the rows are chosen, *all* of those rows are modified by changing the attributes as shown in the SET clause.  In
+*every* chosen row, attrib1 is changed to value1, attrib2 is changed to value2, and so on.  Often the WHERE clause is designed to select only a single row (often by asking for a specific value of a primary key), but it doesn't have to be.
+
+Our UPDATE clause will look like:
+```
+UPDATE entries 
+SET title=[the new title], content=[the new content] 
+WHERE id=[our post id]", 
+```
+
+Note that UPDATE will not complain if we change an attribute to the same value it already has.  For instance, if the user chooses to edit the content of a blog post but not the title, we can still update the title to the same value it already has with no issues.  UPDATE will even work if all the values stay the same as they already are.
+
+Here'
