@@ -75,7 +75,7 @@ Modify your route as follows:
 ```python
 @app.route("/edit", methods=['get', 'post'])
 def edit():
-    debug("form data=" + request.form)
+    debug("form data=" + str(request.form))
     # Step 1, display form to select which entry to edit
     if "step" not in request.form:
         db = get_db()
@@ -170,4 +170,91 @@ WHERE id=[our post id]",
 
 Note that UPDATE will not complain if we change an attribute to the same value it already has.  For instance, if the user chooses to edit the content of a blog post but not the title, we can still update the title to the same value it already has with no issues.  UPDATE will even work if all the values stay the same as they already are.
 
-Here'
+Here's our final Flask route and HTML template edit.html:
+
+```python
+@app.route("/edit", methods=['get', 'post'])
+def edit():
+    debug("form data=" + str(request.form))
+    # Step 1, display form to select which entry to edit
+    if "step" not in request.form:
+        db = get_db()
+        rows = db.execute('select id, date, title, content from entries order by date')
+        rowlist = rows.fetchall()
+        return render_template('edit.html', step="display_entries", entries=rowlist)
+    
+    # Step 2, get postID from form, SELECT this post from the db, and display
+    # a form to edit that post.    
+    elif request.form["step"] == "make_edits":
+        db = get_db()
+        # get the postID from the form
+        postid = int(request.form["postid"])
+        debug("Using postid=" + str(postid))
+        
+        # query the DB to retrieve that post by ID.  We use fetchone()
+        # to retrieve the only row (there can be only one!)
+        row = db.execute("select id, date, title, content from entries where id=?", [postid])
+        therow = row.fetchone()
+        debug("db retrieved: " + str(dict(therow)))
+        
+        return render_template("edit.html", step="make_edits", entry=therow)
+        
+    # Step 3, user has changed post, now update the DB with changes
+    elif request.form["step"] == "update_database":
+        db = get_db()
+        
+        # get the postID from the form
+        postid = int(request.form["postid"])
+        
+        # run our UPDATE
+        db.execute("update entries set title=?, content=? where id=?", 
+                   [request.form['title'], request.form['content'], postid])
+        db.commit()
+        return render_template("edit.html", step="update_database")
+```
+edit.html:
+```
+<html>
+    <head>
+        <title>Edit an entry</title>
+    </head>
+<body>
+    <h1>Edit an entry</h1>
+    {% if step == "display_entries" %}
+        {% if entries|length > 0 %}
+            Choose an entry to edit:
+            <form action="{{ url_for('edit') }}" method="post">
+            <table border="1">
+            <tr><td></td><td>Date</td><td>Title</td></tr>
+            {% for entry in entries %}
+                <tr><td><input type="radio" name="postid" value="{{entry.id}}"></td>
+                <td>{{ entry.date }}</td><td>{{ entry.title }}</td></tr>
+            {% endfor %}
+            </table>
+            <input type="hidden" name="step" value="make_edits">
+            <input type="submit">
+            </form>
+        {% else %}
+            There are no entries.
+            <p>
+            <a href="{{ url_for('homepage') }}">Back to homepage</a>
+        {% endif %}
+    
+    {% elif step == "make_edits" %}
+        Edit your entry:
+        <form action="{{ url_for('edit') }}" method="post">
+        Title: <input type="text" size="30" name="title" value="{{entry.title}}"><br>
+        Text: <textarea name="content" rows="5" cols="40">{{entry.content}}</textarea><br>
+        <input type="hidden" name="step" value="update_database">
+        <input type="hidden" name="postid" value="{{entry.id}}">
+        <input type="submit">
+        </form>
+        
+    {% elif step == "update_database" %}
+        Thanks for making your changes!
+        <p>
+        <a href="{{ url_for('homepage') }}">Back to homepage</a>
+    {% endif %}
+</body>
+</html>
+```
