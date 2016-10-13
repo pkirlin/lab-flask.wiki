@@ -1,4 +1,4 @@
-Deleting posts with SQL DELETE
+#Deleting posts with SQL DELETE
 
 First, let's cover the SQL DELETE statement:
 
