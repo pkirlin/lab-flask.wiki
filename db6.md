@@ -330,7 +330,7 @@ Solution below:
 .
 
 blog.py:
-```
+```python
 # Blog Flask application
 
 import os
