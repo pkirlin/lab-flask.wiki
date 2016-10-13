@@ -263,3 +263,279 @@ edit.html:
 
 - Add a checkbox to the form where the user can edit the blog post (step 2).  The checkbox should let the user choose if they want to update the date on the post to the current date, or keep the date of the original post.
 - Modify your Python code to obey the logic of the checkbox.
+- **hint** Use HTML code like: `<input type="checkbox" name="changedate" value="yes">`.  In Flask, use the test `if "changedate" in request.form:`  This will detect whether the checkbox was checked.  Because there's only one checkbox, we don't need to check if the value of the variable actually equals "yes," we can just check the variable exists.  If there were multiple checkboxes, each with the same name, then we would need to examine the variable values.
+- **Hint 2**: Write two separate SQL UPDATES for this and use the test above to pick which one to use.  One query should be the same as the existing (old) query, and the new one should use
+the `datetime('now')` technique from the `write` route.  Do not add a third question mark! This is easier than trying to get the current date in Python.
+
+Solution below:
+
+.
+
+.
+
+.
+
+.
+
+.
+
+.
+
+.
+
+.
+
+.
+
+.
+
+.
+
+.
+
+.
+
+.
+
+.
+
+.
+
+.
+
+.
+
+.
+
+.
+
+.
+
+.
+
+.
+
+.
+
+.
+
+.
+
+.
+
+.
+
+.
+
+.
+
+blog.py:
+```
+# Blog Flask application
+
+import os
+import sqlite3
+from flask import Flask, request, render_template, g
+
+# Create the application
+app = Flask(__name__)
+
+####################################################
+# Routes
+
+@app.route("/")
+def homepage():
+    return render_template("home.html")
+
+@app.route("/dump")
+def dump_entries():
+    db = get_db()
+    rows = db.execute('select id, date, title, content from entries order by date')
+    output = ""
+    for r in rows:
+        debug(str(dict(r)))
+        output += str(dict(r))
+        output += "\n"
+    return "<pre>" + output + "</pre>"
+    
+@app.route("/browse")
+def browse():
+    db = get_db()
+    rows = db.execute('select id, date, title, content from entries order by date')
+    rowlist = rows.fetchall()
+    return render_template('browse.html', entries=rowlist)
+    
+@app.route("/write", methods=['get', 'post'])
+def write():
+    # Step 1, display form
+    if "step" not in request.form:     
+        return render_template('write.html', step="compose_entry")
+    
+    # Step 2, add blog post to database.
+    elif request.form["step"] == "add_entry":
+        db = get_db()
+        db.execute("insert into entries (date, title, content) values (datetime('now'), ?, ?)",
+                   [request.form['title'], request.form['content']])
+        db.commit()
+        return render_template("write.html", step="add_entry")
+        
+@app.route("/edit", methods=['get', 'post'])
+def edit():
+    debug("form data=" + str(request.form))
+    # Step 1, display form to select which entry to edit
+    if "step" not in request.form:
+        db = get_db()
+        rows = db.execute('select id, date, title, content from entries order by date')
+        rowlist = rows.fetchall()
+        return render_template('edit.html', step="display_entries", entries=rowlist)
+    
+    # Step 2, get postID from form, SELECT this post from the db, and display
+    # a form to edit that post.
+    elif request.form["step"] == "make_edits":
+        db = get_db()
+        # get the postID from the form
+        postid = int(request.form["postid"])
+        debug("Using postid=" + str(postid))
+        
+        # query the DB to retrieve that post by ID.  We use fetchone()
+        # to retrieve the only row (there can be only one!)
+        row = db.execute("select id, date, title, content from entries where id=?", [postid])
+        therow = row.fetchone()
+        debug("db retrieved: " + str(dict(therow)))
+        
+        return render_template("edit.html", step="make_edits", entry=therow)
+        
+    # Step 3, user has changed post, now update the DB with changes
+    elif request.form["step"] == "update_database":
+        db = get_db()
+        
+        # get the postID from the form
+        postid = int(request.form["postid"])
+        
+        # figure out if we update the date
+        if "changedate" in request.form:
+            changedate = True
+        else:
+            changedate = False
+        
+        # run our UPDATE
+        if changedate:
+            db.execute("update entries set title=?, content=?, date=datetime('now') where id=?",
+                       [request.form['title'], request.form['content'], postid])
+        else:
+            db.execute("update entries set title=?, content=? where id=?", 
+                       [request.form['title'], request.form['content'], postid])
+        db.commit()
+        return render_template("edit.html", step="update_database")
+        
+
+#####################################################
+# Database handling 
+  
+def connect_db():
+    """Connects to the database."""
+    debug("Connecting to DB.")
+    conn = sqlite3.connect(os.path.join(app.root_path, 'blog.db'))
+    conn.row_factory = sqlite3.Row
+    return conn
+    
+def get_db():
+    """Opens a new database connection if there is none yet for the
+    current application context.
+    """
+    if not hasattr(g, 'db_connection'):
+        g.db_connection = connect_db()
+    return g.db_connection
+    
+@app.teardown_appcontext
+def close_db(error):
+    """Closes the database automatically when the application
+    context ends."""
+    debug("Disconnecting from DB.")
+    if hasattr(g, 'db_connection'):
+        g.db_connection.close()
+
+######################################################
+# Command line utilities 
+        
+def init_db():
+    db = get_db()
+    with app.open_resource('schema.sql', mode='r') as f:
+        db.cursor().executescript(f.read())
+    db.commit()
+
+@app.cli.command('initdb')
+def init_db_command():
+    """Initializes the database."""
+    print("Initializing DB.")
+    init_db()
+    
+def populate_db():
+    db = get_db()
+    with app.open_resource('populate.sql', mode='r') as f:
+        db.cursor().executescript(f.read())
+    db.commit()
+
+@app.cli.command('populate')
+def populate_db_command():
+    """Populates the database with sample data."""
+    print("Populating DB with sample data.")
+    populate_db()
+    
+    
+#####################################################
+# Debugging
+
+def debug(s):
+    """Prints a message to the screen (not web browser) 
+    if FLASK_DEBUG is set."""
+    if app.config['DEBUG']:
+        print(s)
+```
+edit.html:
+```html
+<html>
+    <head>
+        <title>Edit an entry</title>
+    </head>
+<body>
+    <h1>Edit an entry</h1>
+    {% if step == "display_entries" %}
+        {% if entries|length > 0 %}
+            Choose an entry to edit:
+            <form action="{{ url_for('edit') }}" method="post">
+            <table border="1">
+            <tr><td></td><td>Date</td><td>Title</td></tr>
+            {% for entry in entries %}
+                <tr><td><input type="radio" name="postid" value="{{entry.id}}"></td>
+                <td>{{ entry.date }}</td><td>{{ entry.title }}</td></tr>
+            {% endfor %}
+            </table>
+            <input type="hidden" name="step" value="make_edits">
+            <input type="submit">
+            </form>
+        {% else %}
+            There are no entries.
+            <p>
+            <a href="{{ url_for('homepage') }}">Back to homepage</a>
+        {% endif %}
+    
+    {% elif step == "make_edits" %}
+        Edit your entry:
+        <form action="{{ url_for('edit') }}" method="post">
+        Title: <input type="text" size="30" name="title" value="{{entry.title}}"><br>
+        Text: <textarea name="content" rows="5" cols="40">{{entry.content}}</textarea><br>
+        Update date & time of post? <input type="checkbox" name="changedate" value="yes"><br>
+        <input type="hidden" name="step" value="update_database">
+        <input type="hidden" name="postid" value="{{entry.id}}">
+        <input type="submit">
+        </form>
+        
+    {% elif step == "update_database" %}
+        Thanks for making your changes!
+        <p>
+        <a href="{{ url_for('homepage') }}">Back to homepage</a>
+    {% endif %}
+</body>
+</html>
+```
