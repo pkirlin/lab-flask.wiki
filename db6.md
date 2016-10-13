@@ -170,7 +170,7 @@ WHERE id=[our post id]",
 
 Note that UPDATE will not complain if we change an attribute to the same value it already has.  For instance, if the user chooses to edit the content of a blog post but not the title, we can still update the title to the same value it already has with no issues.  UPDATE will even work if all the values stay the same as they already are.
 
-Here's our final Flask route and HTML template edit.html:
+Here's our final Flask route and HTML template edit.html:  **[exercise below]**
 
 ```python
 @app.route("/edit", methods=['get', 'post'])
@@ -213,7 +213,7 @@ def edit():
         return render_template("edit.html", step="update_database")
 ```
 edit.html:
-```
+```html
 <html>
     <head>
         <title>Edit an entry</title>
@@ -258,3 +258,8 @@ edit.html:
 </body>
 </html>
 ```
+
+## You try it
+
+- Add a checkbox to the form where the user can edit the blog post (step 2).  The checkbox should let the user choose if they want to update the date on the post to the current date, or keep the date of the original post.
+- Modify your Python code to obey the logic of the checkbox.
