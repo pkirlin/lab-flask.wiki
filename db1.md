@@ -21,7 +21,7 @@ create table entries (
 );
 ```
 
-## Breaking down the sql commands
+## Breaking down the SQL commands
 
 - The `DROP TABLE` command deletes a table from the database.  All data in the table is lost forever.  The `IF EXISTS`
 part makes it so we won't get an error message if the table doesn't already exist.  This command is necessary because
