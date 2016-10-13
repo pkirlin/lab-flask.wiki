@@ -525,7 +525,7 @@ edit.html:
         <form action="{{ url_for('edit') }}" method="post">
         Title: <input type="text" size="30" name="title" value="{{entry.title}}"><br>
         Text: <textarea name="content" rows="5" cols="40">{{entry.content}}</textarea><br>
-        Update date & time of post? <input type="checkbox" name="changedate" value="yes"><br>
+        Update date and time of post? <input type="checkbox" name="changedate" value="yes"><br>
         <input type="hidden" name="step" value="update_database">
         <input type="hidden" name="postid" value="{{entry.id}}">
         <input type="submit">
