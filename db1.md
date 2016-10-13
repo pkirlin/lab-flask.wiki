@@ -4,7 +4,7 @@ Python already includes packages for using pretty much every major DBMS in your 
 
 ## Set up application folders
 
-Create a new folder for your application.  Call it `blog`.  Under that folder, create a subfolder called `templates` for your templates. 
+Inside of the `flask-apps` folder, create a new folder for your new application.  Call it `blog`.  Under that folder, create a subfolder called `templates` for your templates. 
 
 ## Write SQL code for creating tables
 
