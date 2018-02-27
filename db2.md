@@ -120,9 +120,9 @@ Create a second SQL file called `populate.sql` with the following:
 ```sql
 delete from entries;
 
-insert into entries(date, title, content) values (datetime('now', '-10 days'), 'First post!', 'This is my first post.  It is exciting!');
-insert into entries(date, title, content) values (datetime('now', '-1 days'), 'I love Flask', 'I am finding Flask incredibly fun.');
-insert into entries(date, title, content) values (datetime('now', '-1 minute'), 'Databases', 'My databases class is a lot of work, but I am enjoying it.');
+insert into entries(date, title, content) values (datetime('now', 'localtime', '-10 days'), 'First post!', 'This is my first post.  It is exciting!');
+insert into entries(date, title, content) values (datetime('now', 'localtime', '-1 days'), 'I love Flask', 'I am finding Flask incredibly fun.');
+insert into entries(date, title, content) values (datetime('now', 'localtime', '-1 minute'), 'Databases', 'My databases class is a lot of work, but I am enjoying it.');
 ```
 
 This SQL code uses the `INSERT` SQL statement, which adds a row to a table.  You can see how it works pretty easily by looking at the code.  The only hard part is the `datetime` function, which is specific to SQLite---this function does date and time calculations; we use it here to have our blog post entries be dated 10 days ago, 1 day ago, and 1 minute ago from whenever you run the SQL statements.  
