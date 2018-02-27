@@ -13,7 +13,7 @@ app = Flask(__name__)
 
 @app.route('/')
 def hello_world():
-  return 'Hello, Rhodes College!'
+  return 'Hello, world!'
 ```
     
 - Let's go through this line by line.
