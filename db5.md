@@ -23,7 +23,7 @@ def write():
     # Step 2, add blog post to database.
     elif request.form["step"] == "add_entry":
         db = get_db()
-        db.execute("insert into entries (date, title, content) values (datetime('now'), ?, ?)",
+        db.execute("insert into entries (date, title, content) values (datetime('now', 'localtime'), ?, ?)",
                    [request.form['title'], request.form['content']])
         db.commit()
         return render_template("write.html", step="add_entry")
@@ -68,7 +68,7 @@ INSERT INTO table_name (attrib1, attrib2, ...) VALUES (val1, val2, ...)
 ```
 Take a look at our INSERT statement from the Flask code:
 ```
-insert into entries (date, title, content) values (datetime('now'), ?, ?)
+insert into entries (date, title, content) values (datetime('now', 'localtime'), ?, ?)
 ```
 - Note that we are leaving out the "id" attribute of entries because SQLite fills it in for us automatically.  In general,
 when using SQL INSERT, if you leave out a column, SQL will either insert a NULL or the "default value" for that attribute.  When you create a table, you can optionally specify a default value other than NULL.
@@ -183,7 +183,7 @@ def write():
     # Step 2, add blog post to database.
     elif request.form["step"] == "add_entry":
         db = get_db()
-        db.execute("insert into entries (date, title, content) values (datetime('now'), ?, ?)",
+        db.execute("insert into entries (date, title, content) values (datetime('now', 'localtime'), ?, ?)",
                    [request.form['title'], request.form['content']])
         db.commit()
         return render_template("write.html", step="add_entry")
