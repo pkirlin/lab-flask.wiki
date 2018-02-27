@@ -266,7 +266,7 @@ edit.html:
 - Modify your Python code to obey the logic of the checkbox.
 - **hint** Use HTML code like: `<input type="checkbox" name="changedate" value="yes">`.  In Flask, use the test `if "changedate" in request.form:`  This will detect whether the checkbox was checked.  Because there's only one checkbox, we don't need to check if the value of the variable actually equals "yes," we can just check the variable exists.  If there were multiple checkboxes, each with the same name, then we would need to examine the variable values.
 - **Hint 2**: Write two separate SQL UPDATES for this and use the test above to pick which one to use.  One query should be the same as the existing (old) query, and the new one should use
-the `datetime('now')` technique from the `write` route.  Do not add a third question mark! This is easier than trying to get the current date in Python.
+the `datetime('now', 'localtime')` technique from the `write` route.  Do not add a third question mark! This is easier than trying to get the current date in Python.
 
 
 Solution below:
@@ -376,7 +376,7 @@ def write():
     # Step 2, add blog post to database.
     elif request.form["step"] == "add_entry":
         db = get_db()
-        db.execute("insert into entries (date, title, content) values (datetime('now'), ?, ?)",
+        db.execute("insert into entries (date, title, content) values (datetime('now', 'localtime'), ?, ?)",
                    [request.form['title'], request.form['content']])
         db.commit()
         return render_template("write.html", step="add_entry")
@@ -422,7 +422,7 @@ def edit():
         
         # run our UPDATE
         if changedate:
-            db.execute("update entries set title=?, content=?, date=datetime('now') where id=?",
+            db.execute("update entries set title=?, content=?, date=datetime('now', 'localtime') where id=?",
                        [request.form['title'], request.form['content'], postid])
         else:
             db.execute("update entries set title=?, content=? where id=?", 
