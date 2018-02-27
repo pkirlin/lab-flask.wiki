@@ -3,7 +3,7 @@ Anaconda is a Python distribution that comes with many more packages than the re
 distribution you downloaded when you were in CS141.  
 
 1. Go to http://www.continuum.io/downloads.
-2. Download the Python 3.5 version of Anaconda.  For Windows, you probably want the 64-bit version.  For Mac, you probably want the graphical installer.
+2. Download the Python 3.6 version of Anaconda.  For Windows, you probably want the 64-bit version.  For Mac, you probably want the graphical installer.
 3. Install Anaconda. If you see any kind of message about adding Anaconda do your PATH, do it.  Do not panic if you don't see the message; it only shows up in certain situations.
 4. Get to a command line: 
  * **On Windows**, go to the Start Menu, look under the Anaconda section and choose "Anaconda Prompt."  At the command line, type `python --version`.  You should see the version of Python you have.
