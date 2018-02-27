@@ -14,7 +14,7 @@ First, let's create a new HTML template (our first one for the blog!).  Inside t
     {% for entry in entries %}
         Title: {{ entry.title }}<br>
         Date: {{ entry['date'] }}<br>
-        Content: {{ entry["content"] }}<p>
+        Content: {{ entry['content'] }}<p>
     {% else %}
         This blog is empty.
     {% endfor %}
