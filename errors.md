@@ -15,4 +15,4 @@ inside of `flask-apps`, you probably have a folder with the name of your applica
 You ran `flask run` from the wrong directory/folder.  You should run this command from the
 folder where your Flask application (python code) lives.  
 
-To fix this, do `cd name-of-folder`.  For instance `cd /Users/myname/Desktop/flask-apps/first`.
+To fix this, do `cd name-of-folder`.  For instance `cd flask-apps/first`.
