@@ -4,8 +4,9 @@ It is a big pain to write HTML code and Python code in the same file.  This is e
 
 ## Making a HTML template
 
-- Inside your application folder (i.e., inside `first`), make a sub-folder called `templates`.  It must be called this.  
-- In Spyder, create an HTML file called `time.html`.  Add the following code:
+- In the linux shell, make sure you are in your `first` directory.  If not, `cd` there.
+- Type the command: `mkdir templates`.  It must be called this. 
+- In the code editor, create an HTML file called `time.html`.  This file must be saved in your newly-created templates directory.  Add the following code:
 
 ```html
 <html>
