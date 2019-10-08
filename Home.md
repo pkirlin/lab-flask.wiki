@@ -1,5 +1,10 @@
 # Flask Lab
 
+## Part 0: Setup
+- Activate your $50 in Google Cloud Platform (GCP) credits.  See Prof Kirlin's email for how to do this.
+- [Setting up Google Cloud](https://github.com/pkirlin/lab-flask/blob/master/flask2/setting-up-google-cloud.md)
+- [Setting up Linux](https://github.com/pkirlin/lab-flask/blob/master/flask2/setting-up-linux.md)
+
 ## Part 1: Learning Flask
 - [Our first Flask application](firstapp)
 - [Using HTML templates](templates)
