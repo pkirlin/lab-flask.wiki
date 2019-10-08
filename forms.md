@@ -64,7 +64,7 @@ def pick_number():
     return render_template("random.html", number=n)
 ```
 
-Visit `http://localhost:5000/random` and give it a try!
+Visit `http://blahblah.appspot.com/random` and give it a try!
 
 ## How does this work?
 
