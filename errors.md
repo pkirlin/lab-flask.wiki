@@ -16,3 +16,7 @@ You ran `flask run` from the wrong directory/folder.  You should run this comman
 folder where your Flask application (python code) lives.  
 
 To fix this, do `cd name-of-folder`.  For instance `cd flask-apps/first`.
+
+## Address already in use
+
+You run `flask run` when it was already running.  To stop the currently-running version, type `pkill -9 flask`.
