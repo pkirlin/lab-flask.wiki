@@ -40,9 +40,7 @@ Python function that will be run whenever that URL is accessed.  Any function co
 
 ## Running the application
 
-- Back in the linux shell, issue the fol
-- Navigate to the folder where our app lives, which is `[something]/flask-apps/first`.  You will type something like
-`cd Desktop/flask-apps/first`.  
+- Back in the linux shell, make sure your are in the `flask-apps/first` directory.  If not, `cd` into it.
 - Type `flask`.  This runs the Flask program and will give you instructions on how to run the application.  Type these commands
 
 ```
@@ -50,7 +48,7 @@ export FLASK_APP=sample.py
 export FLASK_ENV=development
 flask run
 ```
-- Your flask app starts running.  To see what it does, find the **Web Preview** button in the upper-right corner: ![](web-preview.png).  Click it and choose Change Port.  Enter the number 5000 for the port.  Click "Change and Preview."
+- Your flask app starts running.  To see what it does, find the **Web Preview** button in the upper-right corner: ![](https://raw.githubusercontent.com/pkirlin/lab-flask/master/web-preview.png).  Click it and choose Change Port.  Enter the number 5000 for the port.  Click "Change and Preview."
 
 ## Stopping a Flask app
 When you want to stop a Flask app, go back to the command line (where you started the application) and press Control-C.
@@ -67,7 +65,7 @@ To fix this, type `pkill -9 flask`.
 
 - A regular Python program is typically run from start to finish once. If you want to run it again, you must execute it a second time.  
 - A flask application works differently, because it is designed to run a website, which doesn't really have a "start" or an "end," unless you count when you start the webserver and when you stop it.  Instead, a Flask app is designed
-around a collection of *routes*.  Each route is connected both to a website URL and a Python function.  When you type `flask run`, you are starting up a basic webserver on the linux machinen and linking it to the Flask app specified.  When you visit the web preview URL, your browser contacts the webserver running on the linux machine on port 5000 (normally web requests run on port 80, but for testing purposes, the default Flask uses is 5000).  Websites always default to a URL of `/`, so that's the route that the Flask app looks for, and the associated
+around a collection of *routes*.  Each route is connected both to a website URL and a Python function.  When you type `flask run`, you are starting up a basic webserver on the linux machine and linking it to the Flask app specified.  When you visit the web preview URL, your browser contacts the webserver running on the linux machine on port 5000 (normally web requests run on port 80, but for testing purposes, the default Flask uses is 5000).  Websites always default to a URL of `/`, so that's the route that the Flask app looks for, and the associated
 Python function is run, and the string "Hello world!" comes back.
 - Websites are designed to be used by multiple people simultaneously.  Every time someone requests one of your
 routes, it runs that Python function.  The result of this is that there might be many of your Python functions all running
