@@ -5,8 +5,7 @@
 - [Using HTML templates](templates)
 - [Getting user input with forms](Forms)
 - [Maintaining application state with hidden values](hidden-values)
-- [Multistep forms](multistep-forms)
-
+<!--
 ## Part 2: Adding Databases
 - [Setup and creating a schema](db1)
 - [Command line hooks and the `g` object](db2)
@@ -16,6 +15,6 @@
 - [Modifying blog entries (SQL UPDATE)](db6)
 - [Deleting blog entries (SQL DELETE)](db7)
 - [View finished code](https://github.com/pkirlin/lab-flask/tree/master/blog-browse-write-edit-delete)  <-- Don't go here until you've finished all the prior lessons)
-
+-->
 Hints and Tips:
 - [Common errors and what they mean](errors)
