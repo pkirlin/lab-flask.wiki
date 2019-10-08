@@ -1,7 +1,6 @@
 # Flask Lab
 
 ## Part 1: Learning Flask
-- [Setting up Anaconda and Spyder](setup)
 - [Our first Flask application](firstapp)
 - [Using HTML templates](templates)
 - [Getting user input with forms](Forms)
