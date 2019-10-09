@@ -139,7 +139,7 @@ The purpose of `populate.sql` is to have some sample data in our database to get
 `flask populate`
 from the command line.
 
-Verify (using sqlite3 or the graphical SQLite browser) that your entries table now has three rows.
+Verify (using psql or the graphical pgAdmin browser) that your entries table now has three rows.
 
 If you get stuck, scroll down for the solution:
 .
