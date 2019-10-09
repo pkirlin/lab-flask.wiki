@@ -144,8 +144,12 @@ blog.py:
 # Blog Flask application
 
 import os
-import sqlite3
+import psycopg2
+import psycopg2.extras
 from flask import Flask, request, render_template, g
+
+# PostgreSQL IP address
+IP_ADDR = "35.224.131.172"
 
 # Create the application
 app = Flask(__name__)
@@ -160,21 +164,23 @@ def homepage():
 @app.route("/dump")
 def dump_entries():
     db = get_db()
-    rows = db.execute('select id, date, title, content from entries order by date')
+    cursor = db.cursor()
+    cursor.execute('select id, date, title, content from entries order by date')
+    rows = cursor.fetchall()
     output = ""
     for r in rows:
         debug(str(dict(r)))
         output += str(dict(r))
         output += "\n"
-    return "<pre>" + output + "</pre>"
-    
+
 @app.route("/browse")
 def browse():
     db = get_db()
-    rows = db.execute('select id, date, title, content from entries order by date')
-    rowlist = rows.fetchall()
+    cursor = db.cursor()
+    cursor.execute('select id, date, title, content from entries order by date')
+    rowlist = cursor.fetchall()
     return render_template('browse.html', entries=rowlist)
-    
+
 @app.route("/write", methods=['get', 'post'])
 def write():
     # Step 1, display form
@@ -184,7 +190,8 @@ def write():
     # Step 2, add blog post to database.
     elif request.form["step"] == "add_entry":
         db = get_db()
-        db.execute("insert into entries (date, title, content) values (datetime('now', 'localtime'), ?, ?)",
+        cursor = db.cursor()
+        cursor.execute("insert into entries (title, content) values (%s, %s)",
                    [request.form['title'], request.form['content']])
         db.commit()
         return render_template("write.html", step="add_entry")
@@ -195,25 +202,25 @@ def write():
 def connect_db():
     """Connects to the database."""
     debug("Connecting to DB.")
-    conn = sqlite3.connect(os.path.join(app.root_path, 'blog.db'))
-    conn.row_factory = sqlite3.Row
+    conn = psycopg2.connect(host=IP_ADDR, user="postgres", password="rhodes", dbname="blogdb", 
+        cursor_factory=psycopg2.extras.DictCursor)
     return conn
     
 def get_db():
     """Opens a new database connection if there is none yet for the
     current application context.
     """
-    if not hasattr(g, 'db_connection'):
-        g.db_connection = connect_db()
-    return g.db_connection
+    if not hasattr(g, 'pg_db'):
+        g.pg_db = connect_db()
+    return g.pg_db
     
 @app.teardown_appcontext
 def close_db(error):
     """Closes the database automatically when the application
     context ends."""
     debug("Disconnecting from DB.")
-    if hasattr(g, 'db_connection'):
-        g.db_connection.close()
+    if hasattr(g, 'pg_db'):
+        g.pg_db.close()
 
 ######################################################
 # Command line utilities 
@@ -221,7 +228,7 @@ def close_db(error):
 def init_db():
     db = get_db()
     with app.open_resource('schema.sql', mode='r') as f:
-        db.cursor().executescript(f.read())
+        db.cursor().execute(f.read())
     db.commit()
 
 @app.cli.command('initdb')
@@ -229,11 +236,11 @@ def init_db_command():
     """Initializes the database."""
     print("Initializing DB.")
     init_db()
-    
+
 def populate_db():
     db = get_db()
     with app.open_resource('populate.sql', mode='r') as f:
-        db.cursor().executescript(f.read())
+        db.cursor().execute(f.read())
     db.commit()
 
 @app.cli.command('populate')
