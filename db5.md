@@ -93,13 +93,13 @@ Create a default route:
 def homepage():
     return render_template('home.html')  
 ```
-Create a `main.html` webpage template with two hyperlinks.  One will take you go the `/browse` route, and the other
+Create a `home.html` webpage template with two hyperlinks.  One will take you go the `/browse` route, and the other
 will take you to `/write`.  Do not manually link them to ...appspot.com/browse and ...appspot.com/write.  Instead, use `url_for` to retrieve those URLs.
 
 Hint: use code like `<a href="{{ put something here }}">Browse entries</a>`
 
 ### Step 2
-To the bottom of the browse template, add a hyperlink to this new `main.html` page you just created.  This way, after a user clicks "browse," they can go back to the homepage when they have read all the entries.  Again, use `url_for`.
+To the bottom of the browse template, add a hyperlink to this new `home.html` page you just created.  This way, after a user clicks "browse," they can go back to the homepage when they have read all the entries.  Again, use `url_for`.
 
 ### Step 3
 In the `write.html` template, add a hyperlink to the homepage that *only* appears after a blog entry has been submitted.  In other words, don't display it at the same time as the blank form; only have it show up on the notification page that says "Your post has been submitted."
