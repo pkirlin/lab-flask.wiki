@@ -191,6 +191,7 @@ def edit():
     # a form to edit that post.    
     elif request.form["step"] == "make_edits":
         db = get_db()
+        cursor = db.cursor()
         # get the postID from the form
         postid = int(request.form["postid"])
         debug("Using postid=" + str(postid))
