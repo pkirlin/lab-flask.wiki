@@ -91,7 +91,7 @@ You should see `INSERT 0 1`.  If you do, your insert succeeded!
 
 Now let's try retrieving it:
 
-Type: `SELECT * from entries`
+Type: `SELECT * from entries;`   Again, note the semicolon!
 
 ```
  id |             date              |        title        |           content
@@ -101,6 +101,10 @@ Type: `SELECT * from entries`
 ```
 
 Pretty cool, right?
+
+Let's remove this entry now:
+
+Type: `DELETE from entries;`  Again, note the semicolon!
 
 When you are done with SQL, type `\q` to quit the SQL program and bring you back to Linux.
 
