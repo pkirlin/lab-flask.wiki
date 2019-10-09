@@ -28,7 +28,6 @@ blog/
 +-- blog.py
 +-- schema.sql
 +-- populate.sql
-+-- blog.db (this is probably here, but technically doesn't exist until we run schema.sql)
 +-- templates/
     +-- browse.html
 ```
@@ -38,15 +37,16 @@ Let's also add a new route to our `blog.py` code:
 @app.route("/browse")
 def browse():
     db = get_db()
-    rows = db.execute('select id, date, title, content from entries order by date')
-    rowlist = rows.fetchall()
+    cursor = db.cursor()
+    cursor.execute('select id, date, title, content from entries order by date')
+    rowlist = cursor.fetchall()
     return render_template('browse.html', entries=rowlist)
 
 ```
 ## Breaking this all down
 
 The Flask route for `/browse` isn't all that different than `/dump`, though we will move the processing of the SQL rows to the HTML template.  Here, we connect
-to the database, execute the query, turn the rows iterator into a list, and send that list to `render_template`.   The only new thing is we've never seen render_template called with a keyword argument other than a simple integer or string.
+to the database, execute the query, turn the rows iterator into a list, and send that list to `render_template`.   The only new thing is we've never seen `render_template` called with a keyword argument other than a simple integer or string.
 Here, rowlist is a list of SQL rows.   So how does the template handle this?  Let's flip to the HTML template and see.
 
 In the HTML template, notice the main logic is a for loop.  
@@ -55,7 +55,7 @@ Inside the loop, we mingle HTML code with variable insertions using double curly
 Some explanation is warranted for the `else` part after the for loop.  You may have not seen `else` attached to a for loop before.  What this means is that if the for loop never executed (there were zero entries), then the else block runs.  If the for loop runs at least once, the else block is skipped.  So we use the else block to print out a message saying the blog is empty.
 
 ### Testing the empty blog case.
-To see what happens when the blog is empty, go to the command line and stop Flask with Control-C.  Then type `flask initdb` to reset the database.  Then restart Flask with `flask run`.  If you visit localhost:5000/browse, you should see the empty blog message.  Now go back to the command line and re-populate the database with `flask populate`.  Back in the web browser, reloading will bring back the list of blog entries.
+To see what happens when the blog is empty, go to the command line and stop Flask with Control-C.  Then type `flask initdb` to reset the database.  Then restart Flask with `flask run`.  If you visit http://blahblah.appspot.com/browse, you should see the empty blog message.  Now go back to the command line and re-populate the database with `flask populate`.  Back in the web browser, reloading will bring back the list of blog entries.
 
 ## Enhancing formatting
 
