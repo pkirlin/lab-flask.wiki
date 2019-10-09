@@ -1,6 +1,6 @@
 # Adding command-line hooks to Flask
 
-Running sqlite3 from the command-line can be clunky, especially if the sqlite3 command isn't installed on the computer in question.  A more common way to initialize the database is to add a command-line hook into the Flask app's Python code.
+Running psql from the command-line can be clunky, especially if the psql command isn't installed on the computer in question.  A more common way to initialize the database is to add a command-line hook into the Flask app's Python code.
 
 Let's get started by creating the Python code for the app.  Inside the `blog` folder, make a new Python file called `blog.py` (this is the file that will hold all of our Python code).  Your directory structure should now be:
 
@@ -19,6 +19,9 @@ import os
 import sqlite3
 from flask import Flask, request, render_template, g
 
+# PostgreSQL IP address
+IP_ADDR = "CHANGE TO YOUR IP ADDRESS"
+
 # Create the application
 app = Flask(__name__)
 
@@ -28,7 +31,7 @@ app = Flask(__name__)
 def connect_db():
     """Connects to the database."""
     debug("Connecting to DB.")
-    conn = sqlite3.connect(os.path.join(app.root_path, 'blog.db'))
+    conn = psycopg2.connect(hostname=IP_ADDR, user="postgres", password="rhodes", dbname="blog")
     conn.row_factory = sqlite3.Row
     return conn
     
