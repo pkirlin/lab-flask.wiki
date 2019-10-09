@@ -197,7 +197,7 @@ def edit():
         
         # query the DB to retrieve that post by ID.  We use fetchone()
         # to retrieve the only row (there can be only one!)
-        cursor.execute("select id, date, title, content from entries where id=?", [postid])
+        cursor.execute("select id, date, title, content from entries where id=%s", [postid])
         row = row.fetchone()
         debug("db retrieved: " + str(dict(row)))
         
@@ -212,7 +212,7 @@ def edit():
         postid = int(request.form["postid"])
         
         # run our UPDATE
-        cursor.execute("update entries set title=?, content=? where id=?", 
+        cursor.execute("update entries set title=%s, content=%s where id=%s", 
                        [request.form['title'], request.form['content'], postid])
         db.commit()
         return render_template("edit.html", step="update_database")
