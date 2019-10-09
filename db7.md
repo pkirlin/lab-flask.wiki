@@ -115,7 +115,7 @@ def delete():
         postid = int(request.form["postid"])
         
         # run our DELETE
-        cursor.execute("delete from entries where id=?", [postid])
+        cursor.execute("delete from entries where id=%s", [postid])
         db.commit()
         return render_template("delete.html", step="delete_entry")
 ```
