@@ -567,7 +567,7 @@ home.html:
     <ul>
         <li><a href="{{ url_for('browse') }}">List all entries</a>
         <li><a href="{{ url_for('write') }}">Write a new entry</a>
-        <li><a href="{{ url_for('write') }}">Edit an existing entry</a>
+        <li><a href="{{ url_for('edit') }}">Edit an existing entry</a>
     </ul>
 </body>
 </html>
