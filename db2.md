@@ -20,7 +20,7 @@ import sqlite3
 from flask import Flask, request, render_template, g
 
 # PostgreSQL IP address
-IP_ADDR = "CHANGE TO YOUR IP ADDRESS"
+IP_ADDR = "****CHANGE TO YOUR IP ADDRESS****"
 
 # Create the application
 app = Flask(__name__)
@@ -31,25 +31,25 @@ app = Flask(__name__)
 def connect_db():
     """Connects to the database."""
     debug("Connecting to DB.")
-    conn = psycopg2.connect(hostname=IP_ADDR, user="postgres", password="rhodes", dbname="blog")
-    conn.row_factory = sqlite3.Row
+    conn = psycopg2.connect(hostname=IP_ADDR, user="postgres", password="rhodes", dbname="blog", \ 
+        cursor_factory=psycopg2.extras.DictCursor)
     return conn
     
 def get_db():
     """Opens a new database connection if there is none yet for the
     current application context.
     """
-    if not hasattr(g, 'sqlite_db'):
-        g.sqlite_db = connect_db()
-    return g.sqlite_db
+    if not hasattr(g, 'pg_db'):
+        g.pg_db = connect_db()
+    return g.pg_db
     
 @app.teardown_appcontext
 def close_db(error):
     """Closes the database automatically when the application
     context ends."""
     debug("Disconnecting from DB.")
-    if hasattr(g, 'sqlite_db'):
-        g.sqlite_db.close()
+    if hasattr(g, 'pg_db'):
+        g.pg_db.close()
 
 ######################################################
 # Command line utilities 
