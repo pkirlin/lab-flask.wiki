@@ -23,7 +23,8 @@ def write():
     # Step 2, add blog post to database.
     elif request.form["step"] == "add_entry":
         db = get_db()
-        db.execute("insert into entries (date, title, content) values (datetime('now', 'localtime'), ?, ?)",
+        cursor = db.cursor()
+        cursor.execute("insert into entries (title, content) values (?, ?)",
                    [request.form['title'], request.form['content']])
         db.commit()
         return render_template("write.html", step="add_entry")
