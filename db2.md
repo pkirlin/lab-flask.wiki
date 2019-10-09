@@ -11,7 +11,7 @@ blog/
   +--- templates/
 ```
 
-Inside `blog.py`, put:
+Inside `blog.py`, put the code below **CHANGING THE IP_ADDR VARIABLE**:
 ```python
 # Blog Flask application
 
