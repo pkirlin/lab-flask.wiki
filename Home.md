@@ -14,8 +14,8 @@
 ## Part 2: Adding Databases
 - [Setup and creating a schema](db1)
 - [Command line hooks and the `g` object](db2)
-- [Python's SQLite API](db3)  (Also see https://docs.python.org/3/library/sqlite3.html)
-- [Using the SQLite API with templates](db4)
+- [Python's PostgreSQL API](db3)  (Also see http://initd.org/psycopg/docs/usage.html)
+- [Using the PostgreSQL API with templates](db4)
 - [Adding blog entries (SQL INSERT)](db5)
 - [Modifying blog entries (SQL UPDATE)](db6)
 - [Deleting blog entries (SQL DELETE)](db7)
