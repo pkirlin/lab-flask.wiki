@@ -1,4 +1,4 @@
-# Using the Python SQLite interface with HTML templates
+# Using the Python PostgreSQL interface with HTML templates
 
 In this lesson we will build a nicer view of our blog entries, rather than the "dump" output which is ugly.
 
