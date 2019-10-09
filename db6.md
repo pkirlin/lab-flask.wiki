@@ -199,7 +199,7 @@ def edit():
         # query the DB to retrieve that post by ID.  We use fetchone()
         # to retrieve the only row (there can be only one!)
         cursor.execute("select id, date, title, content from entries where id=%s", [postid])
-        row = row.fetchone()
+        row = cursor.fetchone()
         debug("db retrieved: " + str(dict(row)))
         
         return render_template("edit.html", step="make_edits", entry=row)
