@@ -16,11 +16,12 @@ Inside `blog.py`, put:
 # Blog Flask application
 
 import os
-import sqlite3
+import psycopg2
+import psycopg2.extras
 from flask import Flask, request, render_template, g
 
 # PostgreSQL IP address
-IP_ADDR = "****CHANGE TO YOUR IP ADDRESS****"
+IP_ADDR = "35.224.131.172"
 
 # Create the application
 app = Flask(__name__)
@@ -31,7 +32,7 @@ app = Flask(__name__)
 def connect_db():
     """Connects to the database."""
     debug("Connecting to DB.")
-    conn = psycopg2.connect(hostname=IP_ADDR, user="postgres", password="rhodes", dbname="blog", \ 
+    conn = psycopg2.connect(host=IP_ADDR, user="postgres", password="rhodes", dbname="blogdb", 
         cursor_factory=psycopg2.extras.DictCursor)
     return conn
     
@@ -57,7 +58,7 @@ def close_db(error):
 def init_db():
     db = get_db()
     with app.open_resource('schema.sql', mode='r') as f:
-        db.cursor().executescript(f.read())
+        db.cursor().execute(f.read())
     db.commit()
 
 @app.cli.command('initdb')
@@ -88,8 +89,8 @@ Remember how multiple users may be accessing your Flask app simultaneously?  The
 ### Database handling section of the code
 
 Here we create three functions.  
-- `connect_db()` is in charge of explicitly making a connection to our `blog.db` SQLite database.  This function gets the folder (path) our application lives in, connects to the `blog.db` database, and returns a *connection* object. 
-Your Flask code will never call this function directly.  SQLite connection objects are a part of Python, you can read about them here if you want more information: https://docs.python.org/3/library/sqlite3.html
+- `connect_db()` is in charge of explicitly making a connection to our `blogdb` PostgreSQL database.  This function gets the folder (path) our application lives in, connects to the `blogdb` database, and returns a *connection* object. 
+Your Flask code will never call this function directly.  PostgreSQL connection objects are a part of a Python library called psycopg2, you can read about them here if you want more information: http://initd.org/psycopg/docs/usage.html
 
 - `get_db()` is the function your application code will use to retrieve the database connection object.  You can see how the code asks the `g` object if it already has an attribute representing the database connection.  If it doesn't, it explicitly connects to the database.  
 
@@ -111,7 +112,7 @@ Here we write two functions that interact with the database:
 On the command line, type the following (Windows users will use `set` instead of `export`:
 ```
 export FLASK_APP=blog.py
-export FLASK_DEBUG=1
+export FLASK_ENV=development
 flask initdb
 ```
 The database initializes!  **Note** that you only have to type the `export` lines once per command line session.
@@ -123,14 +124,14 @@ Create a second SQL file called `populate.sql` with the following:
 ```sql
 delete from entries;
 
-insert into entries(date, title, content) values (datetime('now', 'localtime', '-10 days'), 'First post!', 'This is my first post.  It is exciting!');
-insert into entries(date, title, content) values (datetime('now', 'localtime', '-1 days'), 'I love Flask', 'I am finding Flask incredibly fun.');
-insert into entries(date, title, content) values (datetime('now', 'localtime', '-1 minute'), 'Databases', 'My databases class is a lot of work, but I am enjoying it.');
+insert into entries(date, title, content) values (now() - interval '10 days', 'First post!', 'This is my first post.  It is exciting!');
+insert into entries(date, title, content) values (now() - interval '1 day', 'I love Flask', 'I am finding Flask incredibly fun.');
+insert into entries(title, content) values ('Databases', 'My databases class is a lot of work, but I am enjoying it.');
 ```
 
-This SQL code uses the `INSERT` SQL statement, which adds a row to a table.  You can see how it works pretty easily by looking at the code.  The only hard part is the `datetime` function, which is specific to SQLite---this function does date and time calculations; we use it here to have our blog post entries be dated 10 days ago, 1 day ago, and 1 minute ago from whenever you run the SQL statements.  
+This SQL code uses the `INSERT` SQL statement, which adds a row to a table.  You can see how it works pretty easily by looking at the code.  The only hard part is the timestamp computations, which are specific to PostgreSQL---this code does date and time calculations; we use it here to have our blog post entries be dated 10 days ago, 1 day ago, and the current timestamp from whenever you run the SQL statements.  
 
-Furthermore, also notice that we are only inserting into the date, title, and content attributes---we left out id!  SQLite has a special feature that if you have an `INTEGER PRIMARY KEY` attribute, that attribute can be generated for you automatically in an `INSERT` statement if you leave it out.  For those of you who are familiar with the `AUTOINCREMENT` feature from MySQL, this is very similar: http://sqlite.org/autoinc.html
+Furthermore, also notice that we are only inserting into the date, title, and content attributes---we left out id!  PostgreSQL has a special feature that if you have an `SERIAL` attribute, that attribute can be generated for you automatically in an `INSERT` statement if you leave it out.  
 
 The purpose of `populate.sql` is to have some sample data in our database to get started with.  It is common to include some kind of script to automatically populate the database with some startup data for testing.
 
@@ -189,7 +190,7 @@ If you get stuck, scroll down for the solution:
 def populate_db():
     db = get_db()
     with app.open_resource('populate.sql', mode='r') as f:
-        db.cursor().executescript(f.read())
+        db.cursor().execute(f.read())
     db.commit()
 
 @app.cli.command('populate')
@@ -198,3 +199,5 @@ def populate_db_command():
     print("Populating DB with sample data.")
     populate_db()
 ```
+
+Verify the data has been added by using either `psql` or the graphical pgAdmin tool to look at the entries table.
