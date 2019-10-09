@@ -96,7 +96,7 @@ def edit():
         
         # query the DB to retrieve that post by ID.  We use fetchone()
         # to retrieve the only row (there can be only one!)
-        cursor.execute("select id, date, title, content from entries where id=?", [postid])
+        cursor.execute("select id, date, title, content from entries where id=%s", [postid])
         row = cursor.fetchone()
         debug("db retrieved: " + str(dict(row)))
         
