@@ -1,4 +1,4 @@
-# How to use Python's SQLite interface to query a database
+# How to use Python's PostgreSQL interface to query a database
 
 We have already seen how to use Python to run SQL commands from an external file.  In this lesson, we will see how to run individual SQL SELECT queries directly from our application.
 
@@ -15,7 +15,9 @@ Add the following route to your `blog.py` file.  I put it near the top, before a
 @app.route("/dump")
 def dump_entries():
     db = get_db()
-    rows = db.execute('select id, date, title, content from entries order by date')
+    cursor = db.cursor()
+    cursor.execute('select id, date, title, content from entries order by date')
+    rows = cursor.fetchall()
     output = ""
     for r in rows:
         debug(str(dict(r)))
@@ -26,7 +28,7 @@ def dump_entries():
 
 Notice how this route uses our `debug()` function to print things to the command-line (useful for debugging) as well as builds an output string using concatenation.  The `<pre>` tag is used in HTML for "pre-formatted" text, which means it preserves spacing and line breaks, which usually HTML ignores.  It's nice in this case for a quick piece of debugging code, which is what this dump route is.
 
-Visit http://localhost:5000/dump.  You should see the sample database entries.
+Start flask with `flask run`, then use the web preview button to visit http://blahblah.appspot.com/dump.  You should see the sample database entries.
 
 ## Dissecting the SQL Python functions
 
