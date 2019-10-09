@@ -556,3 +556,19 @@ edit.html:
 </body>
 </html>
 ```
+home.html:
+```html
+<html>
+    <head>
+        <title>Blog</title>
+    </head>
+<body>
+    <h1>Blog Homepage</h1>
+    <ul>
+        <li><a href="{{ url_for('browse') }}">List all entries</a>
+        <li><a href="{{ url_for('write') }}">Write a new entry</a>
+        <li><a href="{{ url_for('write') }}">Edit an existing entry</a>
+    </ul>
+</body>
+</html>
+```
