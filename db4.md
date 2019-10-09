@@ -43,6 +43,12 @@ def browse():
     return render_template('browse.html', entries=rowlist)
 
 ```
+## Test this out 
+
+Use web preview to visit http://blahblah.appspot.com/browse.  You should see your blog entries!
+
+![IMAGE HERE](image here)
+
 ## Breaking this all down
 
 The Flask route for `/browse` isn't all that different than `/dump`, though we will move the processing of the SQL rows to the HTML template.  Here, we connect
