@@ -28,8 +28,9 @@ def edit():
     # Step 1, display form to select which entry to edit
     if "step" not in request.form:
         db = get_db()
-        rows = db.execute('select id, date, title, content from entries order by date')
-        rowlist = rows.fetchall()
+        cursor = db.cursor()
+        cursor.execute('select id, date, title, content from entries order by date')
+        rowlist = cursor.fetchall()
         return render_template('edit.html', step="display_entries", entries=rowlist)
 
 ```
@@ -79,25 +80,27 @@ def edit():
     # Step 1, display form to select which entry to edit
     if "step" not in request.form:
         db = get_db()
-        rows = db.execute('select id, date, title, content from entries order by date')
-        rowlist = rows.fetchall()
+        cursor = db.cursor()
+        cursor.execute('select id, date, title, content from entries order by date')
+        rowlist = cursor.fetchall()
         return render_template('edit.html', step="display_entries", entries=rowlist)
     
     # Step 2, get postID from form, SELECT this post from the db, and display
     # a form to edit that post.    
     elif request.form["step"] == "make_edits":
         db = get_db()
+        cursor = db.cursor()
         # get the postID from the form
         postid = int(request.form["postid"])
         debug("Using postid=" + str(postid))
         
         # query the DB to retrieve that post by ID.  We use fetchone()
         # to retrieve the only row (there can be only one!)
-        row = db.execute("select id, date, title, content from entries where id=?", [postid])
-        therow = row.fetchone()
-        debug("db retrieved: " + str(dict(therow)))
+        cursor.execute("select id, date, title, content from entries where id=?", [postid])
+        row = cursor.fetchone()
+        debug("db retrieved: " + str(dict(row)))
         
-        return render_template("edit.html", step="make_edits", entry=therow)
+        return render_template("edit.html", step="make_edits", entry=row)
 ```
 edit.html:
 ```html
@@ -179,8 +182,9 @@ def edit():
     # Step 1, display form to select which entry to edit
     if "step" not in request.form:
         db = get_db()
-        rows = db.execute('select id, date, title, content from entries order by date')
-        rowlist = rows.fetchall()
+        cursor = db.cursor()
+        cursor.execute('select id, date, title, content from entries order by date')
+        rowlist = cursor.fetchall()
         return render_template('edit.html', step="display_entries", entries=rowlist)
     
     # Step 2, get postID from form, SELECT this post from the db, and display
@@ -193,22 +197,23 @@ def edit():
         
         # query the DB to retrieve that post by ID.  We use fetchone()
         # to retrieve the only row (there can be only one!)
-        row = db.execute("select id, date, title, content from entries where id=?", [postid])
-        therow = row.fetchone()
-        debug("db retrieved: " + str(dict(therow)))
+        cursor.execute("select id, date, title, content from entries where id=?", [postid])
+        row = row.fetchone()
+        debug("db retrieved: " + str(dict(row)))
         
-        return render_template("edit.html", step="make_edits", entry=therow)
+        return render_template("edit.html", step="make_edits", entry=row)
         
     # Step 3, user has changed post, now update the DB with changes
     elif request.form["step"] == "update_database":
         db = get_db()
+        cursor = db.cursor()
         
         # get the postID from the form
         postid = int(request.form["postid"])
         
         # run our UPDATE
-        db.execute("update entries set title=?, content=? where id=?", 
-                   [request.form['title'], request.form['content'], postid])
+        cursor.execute("update entries set title=?, content=? where id=?", 
+                       [request.form['title'], request.form['content'], postid])
         db.commit()
         return render_template("edit.html", step="update_database")
 ```
