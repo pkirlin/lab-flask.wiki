@@ -149,7 +149,7 @@ import psycopg2.extras
 from flask import Flask, request, render_template, g
 
 # PostgreSQL IP address
-IP_ADDR = "35.224.131.172"
+IP_ADDR = "YOUR IP ADDRESS"
 
 # Create the application
 app = Flask(__name__)
