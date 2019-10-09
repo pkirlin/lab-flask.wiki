@@ -24,7 +24,7 @@ def write():
     elif request.form["step"] == "add_entry":
         db = get_db()
         cursor = db.cursor()
-        cursor.execute("insert into entries (title, content) values (?, ?)",
+        cursor.execute("insert into entries (title, content) values (%s, %s)",
                    [request.form['title'], request.form['content']])
         db.commit()
         return render_template("write.html", step="add_entry")
@@ -59,7 +59,7 @@ Let's analyze this in the order of the client/server requests.
 - Back on the server, Flask runs `write()` again, but now the form has been submitted, so `request.form["step"] == "add_entry"` is true.  We get our database connection, run a SQL INSERT query (explained further below), commit the results, then render the template again, but with a different step.
 - Back in the HTML template, our step is now `add_entry`, so we display a simple confirmation message.
 
-Note that at this point, you should be able to add blog entries in the web browser by going to localhost:5000/write, and they should then show up at localhost:5000/browse.  
+Note that at this point, you should be able to add blog entries in the web browser by going to ...appspot.com/write, and they should then show up at ...appspot.com/browse.  
 
 ## Explanation of SQL INSERT
 
@@ -69,16 +69,16 @@ INSERT INTO table_name (attrib1, attrib2, ...) VALUES (val1, val2, ...)
 ```
 Take a look at our INSERT statement from the Flask code:
 ```
-insert into entries (date, title, content) values (datetime('now', 'localtime'), ?, ?)
+insert into entries (title, content) values (%s, %s)
 ```
-- Note that we are leaving out the "id" attribute of entries because SQLite fills it in for us automatically.  In general,
+- Note that we are leaving out the "id" attribute of entries because SQLite fills it in for us automatically, as well as the date attribute.  In general,
 when using SQL INSERT, if you leave out a column, SQL will either insert a NULL or the "default value" for that attribute.  When you create a table, you can optionally specify a default value other than NULL.
-- Also note that in the VALUES section, we are using two question marks in place of literal strings for title and content.
+- Also note that in the VALUES section, we are using `%s` symbols in place of literal strings for title and content.
 When running a query with Python's `execute()` function, you may optionally pass a list as the second argument to this function.  The number of question marks must match the number of items in the list.  Notice how we make a list of the
 form's title and content that were submitted from the client (`[request.form['title'], request.form['content']]`)
 and we pass this as the second argument.
 
-When this happens, SQLite will replace the question marks with corresponding entries from the list.  This is the appropriate way to get information from a form and use it in an SQL query.  **Never** use string concatenation or Python's string variable formatting/substitution to build an SQL query and from variables taken from a web form.  This leaves you open to an SQL injection attack.  See https://xkcd.com/327/.    Using the question mark substitution strategy "sanitizes" the values in the list passed to `execute()`.
+When this happens, SQLite will replace the `%s` part with corresponding entries from the list.  This is the appropriate way to get information from a form and use it in an SQL query.  **Never** use string concatenation or Python's string variable formatting/substitution to build an SQL query and from variables taken from a web form.  This leaves you open to an SQL injection attack.  See https://xkcd.com/327/.    Using the question mark substitution strategy "sanitizes" the values in the list passed to `execute()`.
 
 ## You try it
 
@@ -94,7 +94,7 @@ def homepage():
     return render_template('home.html')  
 ```
 Create a `main.html` webpage template with two hyperlinks.  One will take you go the `/browse` route, and the other
-will take you to `/write`.  Do not manually link them to localhost:5000/browse and localhost:5000/write.  Instead, use `url_for` to retrieve those URLs.
+will take you to `/write`.  Do not manually link them to ...appspot.com/browse and ...appspot.com/write.  Instead, use `url_for` to retrieve those URLs.
 
 Hint: use code like `<a href="{{ put something here }}">Browse entries</a>`
 
@@ -104,7 +104,7 @@ To the bottom of the browse template, add a hyperlink to this new `main.html` pa
 ### Step 3
 In the `write.html` template, add a hyperlink to the homepage that *only* appears after a blog entry has been submitted.  In other words, don't display it at the same time as the blank form; only have it show up on the notification page that says "Your post has been submitted."
 
-How to do it is below:
+How to do it is below (but try yourself first!):
 .
 
 .
