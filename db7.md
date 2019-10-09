@@ -1,4 +1,4 @@
-#Deleting posts with SQL DELETE
+# Deleting posts with SQL DELETE
 
 First, let's cover the SQL DELETE statement:
 
@@ -101,19 +101,21 @@ def delete():
     # Step 1, display form to select which entry to delete
     if "step" not in request.form:
         db = get_db()
-        rows = db.execute('select id, date, title, content from entries order by date')
-        rowlist = rows.fetchall()
+        cursor = db.cursor()
+        cursor.execute('select id, date, title, content from entries order by date')
+        rowlist = cursor.fetchall()
         return render_template('delete.html', step="display_entries", entries=rowlist)
         
     # Step 2, user has changed post, now update the DB with changes
     elif request.form["step"] == "delete_entry":
         db = get_db()
+        cursor = db.cursor()
         
         # get the postID from the form
         postid = int(request.form["postid"])
         
         # run our DELETE
-        db.execute("delete from entries where id=?", [postid])
+        cursor.execute("delete from entries where id=?", [postid])
         db.commit()
         return render_template("delete.html", step="delete_entry")
 ```
