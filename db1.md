@@ -33,7 +33,7 @@ You will be prompted for the PostgreSQL server password, which we set up to be `
 
 If the command completes with no errors, you succeeded!  To prove it to yourself, you can use the graphical pgAdmin tool to connect to your new server and see it:
 
-![](new-databases.png)
+![](https://github.com/pkirlin/lab-flask/blob/master/flask2/new-databases.png?raw=true)
 
 ## Write SQL code for creating tables
 
