@@ -12,6 +12,7 @@
 - [Maintaining application state with hidden values](hidden-values)
 
 ## Part 2: Adding Databases
+- [**Special setup for day 2 -- start here**)(start-day2)
 - [Setup and creating a schema](db1)
 - [Command line hooks and the `g` object](db2)
 - [Python's PostgreSQL API](db3)  (Also see http://initd.org/psycopg/docs/usage.html)
