@@ -63,8 +63,8 @@ specifies the datatype (serial, timestamp, varchar(80), text), and any parts aft
 
 To connect to our PostgreSQL server, we can use the `psql` command.  Try typing the following:
 
-`cd` To return to our home directory
-`cd flask-apps/blog` To get into our blog directory, where the schema.sql file is.
+- `cd` To return to our home directory
+- `cd flask-apps/blog` To get into our blog directory, where the schema.sql file is.
 
 Now type:
 
