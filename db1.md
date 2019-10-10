@@ -81,7 +81,7 @@ Let's connect to our server to verify it.  Type:
 You will be presented with a different command prompt that looks like `blogdb=#`.  From here, you can type SQL commands.
 Try typing:
 
-`SELECT * from entries`
+`SELECT * from entries;`  <----note the semicolon
 
 You will get nothing back, because of course there are no entries yet.  So let's put one in.  Type:
 
