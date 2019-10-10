@@ -109,7 +109,7 @@ Here we write two functions that interact with the database:
 
 - `init_db_command()` just calls `init_db()`, but we link it to the command line with the `@app.cli.command('initdb')` decorator.  `cli` stands for *command-line interface*.  This allows you to let parts of your Flask app be run from the command line rather from the web browser --- very handy for testing.
 
-On the command line, type the following (Windows users will use `set` instead of `export`:
+On the command line, type the following:
 ```
 export FLASK_APP=blog.py
 export FLASK_ENV=development
