@@ -32,6 +32,13 @@ One solution to this problem is to have the server, in its first response to the
 very forgetful, so the client has already forgotten what semester was picked in the previous step.  The server can remind
 them explicitly, however.  This is done by having the server, when it generates the HTML form for the list of departments, also include a hidden field in the HTML form that includes the name of the semester.  Hidden fields are invisible to the user of the website but they are submitted just like regular fields.
 
+## Setup
+
+Begin by changing the flask import line to:
+```
+from flask import Flask, render_template, request
+```
+
 ## Sample use, part 1.
 
 Try this code, which uses hidden fields to allow the user to resubmit the random number generator as many times in a row
@@ -51,35 +58,28 @@ as they want, using the same values.  Note that you don't need any changes to yo
     Pick an upper limit: <input type="text" name="upperlim"><br>
     <input type="submit" value="Generate Number">
   {% else %}
-    Your random number is: {{number}}.<br>
-    As a reminder, your desired range was [{{low}}, {{high}}].<br>
+    Your random number is: {{ number }}.<br>
+    As a reminder, your desired range was between {{ low }} and {{ high }}.<br>
     <input type="submit" value="Generate another number with same range.">
-    <input type="hidden" name="lowerlim" value="{{low}}">
-    <input type="hidden" name="upperlim" value="{{high}}">
+    <input type="hidden" name="lowerlim" value="{{ low }}">
+    <input type="hidden" name="upperlim" value="{{ high }}">
   {% endif %}
 
   </form>
 </body>
 </html>
 ```
-```python
-from flask import Flask, render_template, request
-import random
-app = Flask(__name__)
 
-@app.route('/')
-def hello_world():
-    return 'Hello, World!'
-    
+```python
 @app.route("/random", methods=['get', 'post'])
 def pick_number():
-  if "upperlim" not in request.form:
-    return render_template("random.html")
-  else:
-    upper = int(request.form['upperlim'])
-    lower = int(request.form['lowerlim'])
-    n = random.randint(lower, upper + 1)
-    return render_template("random.html", number=n, low=lower, high=upper)
+    if "upperlim" not in request.form:
+        return render_template("random.html")
+    else:
+        upper = int(request.form['upperlim'])
+        lower = int(request.form['lowerlim'])
+        n = random.randint(lower, upper)
+        return render_template("random.html", number=n, low=lower, high=upper)
 ```
 
 Make sure you understand this code before continuing below.
@@ -102,7 +102,7 @@ their limits:
 - This way, when the form is submitted for the first time, a variable called `times` is created whose value is zero.
 - In the second part of the template (the part that runs after limits have been picked), add this to the form:
 ```html
-<input type="hidden" name="times" value="{{times}}">
+<input type="hidden" name="times" value="{{ times }}">
 ```
 - What this does is make it so the HTML template (1) expects Flask to send it a variable called times, and (2) the HTML template will pass the same `times` variable right back whenever the form is submitted.
 - **What you should do** is edit the Python program to make the following changes: 
@@ -181,13 +181,13 @@ Try it out!  If you give up, look below.
     <input type="hidden" name="times" value="0">
     <input type="submit" value="Generate Number">
   {% else %}
-    Your random number is: {{number}}.<br>
-    As a reminder, your desired range was [{{low}}, {{high}}].<br>
-    You have generated {{times}} random numbers.<br>
+    Your random number is: {{ number }}.<br>
+    As a reminder, your desired range was between {{low}} and {{high}}.<br>
+    You have generated {{ times }} random numbers.<br>
     <input type="submit" value="Generate another number with same range.">
-    <input type="hidden" name="lowerlim" value="{{low}}">
-    <input type="hidden" name="upperlim" value="{{high}}">
-    <input type="hidden" name="times" value="{{times}}">
+    <input type="hidden" name="lowerlim" value="{{ low }}">
+    <input type="hidden" name="upperlim" value="{{ high }}">
+    <input type="hidden" name="times" value="{{ times }}">
   {% endif %}
 
   </form>
@@ -195,14 +195,6 @@ Try it out!  If you give up, look below.
 </html>
 ```
 ```python
-from flask import Flask, render_template, request
-import random
-app = Flask(__name__)
-
-@app.route('/')
-def hello_world():
-    return 'Hello, World!'
-    
 @app.route("/random", methods=['get', 'post'])
 def pick_number():
   if "upperlim" not in request.form:
