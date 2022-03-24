@@ -213,3 +213,12 @@ in the first call to `render_template` instead of using a 0 explicitly in the HT
 - one to check for the situation where the form hasn't been submitted at all, and generate the form with fields for upper and lower limit, (check would be `"upperlim" not in request.form`)
 - one to check for the situation where the form has been submitted once, (because the first submission won't have a times field), (check would be `"upperlim" in request.form and "times" not in request.form`) and
 - one to check for the situation where the form has been submitted at least twice, where both variables upperlim and times will exist.
+
+## If you still have time on day 1:
+
+Try the following:
+
+- Make another route that lets the user type in a pair of (x, y) coordinates (on a webpage) and have Python/flask calculate
+the distance between the two points and print it out (again, on a webpage).  This will require a new webpage (html file) where the user
+can enter the coordinates, as well
+as a new Flask route to do the calculations.
