@@ -41,7 +41,7 @@ First we will create the HTML template.  Make a new HTML template or edit your o
     <input type="submit" value="Generate Number">
     </form>
   {% else %}
-    Your random number is: {{number}}
+    Your random number is: {{ number }}
   {% endif %}
 </body>
 </html>
@@ -56,15 +56,15 @@ Next, change the random route:
 ```python
 @app.route("/random", methods=['get', 'post'])
 def pick_number():
-  if "upperlim" not in request.form:
-    return render_template("random.html")
-  else:
-    upper = int(request.form['upperlim'])
-    n = random.randint(1, upper + 1)
-    return render_template("random.html", number=n)
+    if "upperlim" not in request.form:
+        return render_template("random.html")
+    else:
+        upper = int(request.form['upperlim'])
+        n = random.randint(1, upper + 1)
+        return render_template("random.html", number=n)
 ```
 
-Visit `http://blahblah.appspot.com/random` and give it a try!
+Visit `http://blahblah.repl.co/random` and give it a try!
 
 ## How does this work?
 
@@ -94,7 +94,7 @@ All you should remember for this tutorial is that the default HTTP method is GET
 
 Let's break this down in the order that the browser and server talk to each other.
 
-- When you visit `http://blahblahblah.appspot.com/random`, Python runs `pick_number()`, because that's the function connected to the
+- When you visit `http://blahblah.repl.co/random`, Python runs `pick_number()`, because that's the function connected to the
 `/random` route. 
 - [Python:] Inside `pick_number()`, if a form has been submitted, then there is a special variable called `request.form` that holds all the information the user typed into the form.  However, the form hasn't been submitted yet, so this variable is not defined, so the `random.html` template is rendered with no additional variables.
 - [HTML:] Now the template starts generating.  Notice the template now has an `if` statement!  Yes, this is possible!
@@ -337,30 +337,22 @@ Check your answer below when you're done.
     <input type="submit" value="Generate Number">
     </form>
   {% else %}
-    Your random number is: {{number}}.<br>
-    As a reminder, your desired range was [{{low}}, {{high}}].
+    Your random number is: {{ number }}.<br>
+    As a reminder, your desired range was between {{ low }} and {{ high }}.
   {% endif %}
 </body>
 </html>
 ```
 
 ```python
-from flask import Flask, render_template, request
-import random
-app = Flask(__name__)
-
-@app.route('/')
-def hello_world():
-    return 'Hello, World!'
-    
 @app.route("/random", methods=['get', 'post'])
 def pick_number():
-  if "upperlim" not in request.form:
-    return render_template("random.html")
-  else:
-    upper = int(request.form['upperlim'])
-    lower = int(request.form['lowerlim'])
-    n = random.randint(lower, upper + 1)
-    return render_template("random.html", number=n, low=lower, high=upper)
+    if "upperlim" not in request.form:
+        return render_template("random.html")
+    else:
+        upper = int(request.form['upperlim'])
+        lower = int(request.form['lowerlim'])
+        n = random.randint(lower, upper + 1)
+        return render_template("random.html", number=n, low=lower, high=upper)
 ```
 
