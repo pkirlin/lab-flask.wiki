@@ -60,7 +60,7 @@ def pick_number():
         return render_template("random.html")
     else:
         upper = int(request.form['upperlim'])
-        n = random.randint(1, upper + 1)
+        n = random.randint(1, upper)
         return render_template("random.html", number=n)
 ```
 
@@ -352,7 +352,7 @@ def pick_number():
     else:
         upper = int(request.form['upperlim'])
         lower = int(request.form['lowerlim'])
-        n = random.randint(lower, upper + 1)
+        n = random.randint(lower, upper)
         return render_template("random.html", number=n, low=lower, high=upper)
 ```
 
