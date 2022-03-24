@@ -194,17 +194,18 @@ Try it out!  If you give up, look below.
 </body>
 </html>
 ```
+
 ```python
 @app.route("/random", methods=['get', 'post'])
 def pick_number():
-  if "upperlim" not in request.form:
-    return render_template("random.html")
-  else:
-    upper = int(request.form['upperlim'])
-    lower = int(request.form['lowerlim'])
-    times = int(request.form['times'])
-    n = random.randint(lower, upper + 1)
-    return render_template("random.html", number=n, low=lower, high=upper, times=times+1)
+    if "upperlim" not in request.form:
+        return render_template("random.html")
+    else:
+        upper = int(request.form['upperlim'])
+        lower = int(request.form['lowerlim'])
+        times = int(request.form['times'])
+        n = random.randint(lower, upper)
+        return render_template("random.html", number=n, low=lower, high=upper, times=times+1)
 ```
 
 Note that this is not the only way you could have done this.  You could also have put `times=0` as a keyword argument
