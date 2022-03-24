@@ -4,32 +4,25 @@ It is a big pain to write HTML code and Python code in the same file.  This is e
 
 ## Making a HTML template
 
-- In the linux shell, make sure you are in your `first` directory.  If not, `cd` there.
-- Type the command: `mkdir templates`.  It must be called this. 
-- In the code editor, create an HTML file called `time.html`.  This file must be saved in your newly-created templates directory.  Add the following code:
+- Go into the "templates" folder in replit.
+- Create a new file inside called `time.html`.  This file must be saved in your templates directory.  Add the following code:
 
 ```html
 <html>
-  <head>
-    <title>Time</title>
-  </head>
-  <body>
-    <h1>What time is it?</h1>
-    The current time is: {{timestring}}
-  </body>
+    <head>
+        <title>Time</title>
+    </head>
+    <body>
+        <h1>What time is it?</h1>
+        The current time is {{ timestring }}.
+    </body>
 </html>
 ```
-- Save this file as `time.html` inside the `templates` subfolder.
-So inside your `first` app folder, you should now have a file called `sample.py`, the `templates` subfolder, and then this
-new HTML file inside `templates`.
 
-- Change your import Flask line to `from flask import Flask, render_template`.
-- Change your `time` route to the following:
+- In `main.py`, change your import Flask line to `from flask import Flask, render_template`.
+
+- Remove the "return" statement from your "time" route, and replace it with the following line:
 ```python
-@app.route('/time')
-def get_time():
-  now = time.gmtime()
-  timestring = time.strftime("%Y-%m-%d %H:%M:%S", now)
   return render_template("time.html", timestring=timestring)
 ```
 
@@ -56,8 +49,8 @@ or `timestring=a + b`, provided `a` and `b` were string variables we could conca
 ## You try it
 
 - Create a new HTML template called `random.html` that will display text like: "Your random number is" and then put
-a template variable called ``{{number}}``.
-- Add a new route to your Flask app that will use this HTML template to display a random number between 1 and 10.
+a template variable called ``{{ number }}``.
+- Add a new route to your Flask app (**don't call it `random()`!**) that will use this HTML template to display a random number between 1 and 10.
 You will need to `import random` and then call `random.randint(1, 10)`.
 - Scroll down for the answer if you get stuck:
 
@@ -144,7 +137,7 @@ You will need to `import random` and then call `random.randint(1, 10)`.
   </head>
   <body>
     <h1>Random numbers are fun!</h1>
-    Your random number is: {{number}}
+    Your random number is: {{ number }}
   </body>
 </html>
 ```
@@ -152,6 +145,6 @@ You will need to `import random` and then call `random.randint(1, 10)`.
 ```python
 @app.route("/random")
 def pick_number():
-  n = random.randint(1, 10)
-  return render_template("random.html", number=n)
+    n = random.randint(1, 10)
+    return render_template("random.html", number=n)
 ```
