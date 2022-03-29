@@ -6,7 +6,7 @@ We have already seen how to use Python to run SQL commands from an external file
 
 First, we will add a route that will simply retrieve all the rows in our entries table and "dump" them to a webpage.  We say "dump" to mean that we're not going to make them look pretty --- we'll just use this for debugging.
 
-Add the following route to your `blog.py` file.  I put it near the top, before all the database and command-line functions.
+Add the following route to your `main.py` file.  I put it near the top, before all the database and command-line functions.
 
 ```python
 ####################################################
@@ -28,7 +28,7 @@ def dump_entries():
 
 Notice how this route uses our `debug()` function to print things to the command-line (useful for debugging) as well as builds an output string using concatenation.  The `<pre>` tag is used in HTML for "pre-formatted" text, which means it preserves spacing and line breaks, which usually HTML ignores.  It's nice in this case for a quick piece of debugging code, which is what this dump route is.
 
-Start flask with `flask run`, then use the web preview button to visit http://blahblah.appspot.com/dump. **Don't forget to change the port to 5000!**  You should see the sample database entries.
+You should be able to run your app with the green run button, then add `/dump` to the end of your URL.  You should see the sample database entries.
 
 ## Dissecting the SQL Python functions
 
