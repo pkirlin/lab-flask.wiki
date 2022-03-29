@@ -215,7 +215,7 @@ def edit():
         # run our UPDATE
         cursor.execute("update entries set title=%s, content=%s where id=%s", 
                        [request.form['title'], request.form['content'], postid])
-        db.commit()
+        conn.commit()
         return render_template("edit.html", step="update_database")
 ```
 edit.html:
@@ -395,7 +395,7 @@ def edit():
         else:
             cursor.execute("update entries set title=%s, content=%s where id=%s", 
                        [request.form['title'], request.form['content'], postid])
-        db.commit()
+        conn.commit()
         return render_template("edit.html", step="update_database")
 
 ```
