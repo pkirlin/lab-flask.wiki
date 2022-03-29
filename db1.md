@@ -1,44 +1,26 @@
 # Intro to using databases with Flask
 
-Python already includes packages for using pretty much every major DBMS in your Python code.  We will illustrate using PostgreSQL to build a simple blogging application.
+So far, we have seen how to use Python with the `psycopg2` library to connect to a PostgreSQL database to browse, add, edit, 
+and delete content.  Applications that do these four operations are typically called "CRUD" applications, for CREATE, READ, UPDATE,
+and DELETE.  We have also seen how to use Flask to build a basic web app with HTML templates.  Today we will put these two concepts together
+to build a very simple CRUD web app that lets you maintain a simple blog.
 
-## Log into GCP and get back into the linux shell.
+## To get started
 
-- Go to [console.cloud.google.com/home/dashboard](http://console.cloud.google.com/home/dashboard).
-- Click the **Activate Cloud Shell** icon in the upper right corner.  (Looks like a greater-than sign and an underscore).
-- Then click the pencil icon do open the code editor.  You should have access now to your linux machine and your code editor.
+- On replit, fork the code for today [link](link).
+- You may want to open pgAdmin and connect to your database so that you can browse the tables manually, if necessary.
+  Remember, the login details are host=`database.rhodescs.org`, username=[your Rhodes username], password=[same as username], database
+  name = `practice`.
 
-## Set up the directories.
+## Make sure the web app works out-of-the-box.
 
-Create a new directory inside `flask-apps` for the blog application.  Issue the following commands:
-- `cd` (return to your home directory)
-- `cd flask-apps` (change to the flask-apps directory)
-- `mkdir blog` (make a directory for the blog application)
-- `mkdir blog/templates` (make a sub-directory for the HTML templates)
-
-## Setup a new SQL database on your PostgreSQL server.
-
-A single PostgreSQL server can handle multiple databases.  Let's create a database called "blogdb."  First, we will need
-the IP address of our PostgreSQL server.  This probably flashed by when you logged in, or you can get it with the command:
-
-`echo $POSTGRESQL_IP`
-
-An IP address will be four numbers separated by periods, and uniquely identifies a computer connected to the internet (with some caveats that aren't important here.)
-
-We will use the command `createdb` to create a database on our PostgreSQL server:
-
-`createdb -h YOUR.IP.ADDRESS -U postgres blogdb`  (the -h option specifies the server to connect to [the *h*host], and the -U option specifies our username to use, which is postgres)
-
-You will be prompted for the PostgreSQL server password, which we set up to be `rhodes`.
-
-If the command completes with no errors, you succeeded!  To prove it to yourself, you can use the graphical pgAdmin tool to connect to your new server and see it:
-
-![](https://github.com/pkirlin/lab-flask/blob/master/flask2/new-databases.png?raw=true)
+The file `main.py` contains a basic web app in Flask.  Click the green "run" button and make sure it runs.
 
 ## Write SQL code for creating tables
 
 Typically, Flask apps contain an initialization file called `schema.sql` that contains SQL commands that create the
-database tables needed.  Inside your `blog` folder, create a file called `schema.sql` in the code editor and put the following SQL in it:
+database tables needed.  
+Find the file called `schema.sql` in the code editor and put the following SQL in it:
 
 ```sql
 drop table if exists entries;
@@ -52,61 +34,56 @@ create table entries (
 
 ## Breaking down the SQL commands
 
+You probably remember most of this from past lessons, but here's a refresher:
+
 - The `DROP TABLE` command deletes a table from the database.  All data in the table is lost forever.  The `IF EXISTS`
 part makes it so we won't get an error message if the table doesn't already exist.  This command is necessary because
 the following command, `CREATE TABLE`, will create the entries table from scratch.
+
 - The `CREATE TABLE` command creates a table in the database.  Each one of the four lines specifies an attribute in the
 table.  The first part of the line specifies the name of the attribute (e.g., id, date, title, content), the second part
-specifies the datatype (serial, timestamp, varchar(80), text), and any parts after the data type are extra pieces of information.  `NOT NULL` specifies that an attribute may not be null.  `PRIMARY KEY` sets the attribute as the primary key of the table.  The `DEFAULT` part specifies the default value for a column if we don't specify it; in this case, it means that when we add an entry to this table, the date will be filled in automatically for us.
+specifies the datatype (serial, timestamp, varchar(80), text), and any parts after the data type are extra pieces of information.  `NOT NULL` specifies that an attribute may not be null.  `PRIMARY KEY` sets the attribute as the primary key of the table.  The `DEFAULT` part specifies the default value for a column.  This means that when we add data to the table using `INSERT` we can leave out any columns that have `DEFAULT` values.
+
+- The `now()` part is a special function that exists in PostgreSQL.  `DEFAULT now()` means that the default value for the `date` column
+will be the current time.
 
 ## Creating the empty database from the command line
 
-To connect to our PostgreSQL server, we can use the `psql` command.  Try typing the following:
+Recall that during the Python/PostgreSQL (day 1) of this lab, we wrote Python code to read in the `schema.sql` file
+and have Python execute it.  The code basically looked like this:
 
-- `cd` To return to our home directory
-- `cd flask-apps/blog` To get into our blog directory, where the schema.sql file is.
+```python
+conn = psycopg2.connect(host="database.rhodescs.org", user="", password="", dbname="practice")
+cur = conn.cursor()  # make a cursor (allows us to execute queries)
 
-Now type:
+file = open("schema.sql", "r") # open the file
+alltext = file.read() # read all the text
+cur.execute(alltext) # execute all the SQL in the file
+conn.commit()  # Actually make the changes to the db
 
-`psql -h YOUR.IP.ADDRESS -U postgres -d blogdb -f schema.sql`  (the -d option at the end specifies the database name to use)
-
-If you see `DROP TABLE` and `CREATE TABLE` and maybe a message about `NOTICE`, then everything worked!
-
-What this command did is sent the SQL code in the schema.sql file to your PostgreSQL server and ran it.
-
-Let's connect to our server to verify it.  Type:
-
-`psql -h YOUR.IP.ADDRESS -U postgres -d blogdb`
-
-You will be presented with a different command prompt that looks like `blogdb=#`.  From here, you can type SQL commands.
-Try typing:
-
-`SELECT * from entries;`  <----note the semicolon
-
-You will get nothing back, because of course there are no entries yet.  So let's put one in.  Type:
-
-`INSERT INTO entries(title, content) VALUES('My first blog entry', 'This is some great content!');`  (note the semicolon at the end --- if you forget the semicolon, type it manually and press ENTER)
-
-You should see `INSERT 0 1`.  If you do, your insert succeeded!
-
-Now let's try retrieving it:
-
-Type: `SELECT * from entries;`   Again, note the semicolon!
-
-```
- id |             date              |        title        |           content
-----+-------------------------------+---------------------+-----------------------------
-  1 | 2019-10-09 19:18:03.215925+00 | My first blog entry | This is some great content!
-(1 row)
+cur.close()  
+conn.close() # close everything
 ```
 
-Pretty cool, right?
+Because we are writing a web app now, the `main.py` file automatically runs the web app rather than doing anything
+text-based.  However, Flask has a mechanism where we can run the web app from the command line and call specific functions.  
 
-Let's remove this entry now:
+Add the following code to the "database handling" section of `main.py`:
+```python
+@app.cli.command("initdb")
+def init_db():
+    """Clear existing data and create new tables."""
+    conn = get_db()
+    cur = conn.cursor()
+    with current_app.open_resource("schema.sql") as file:
+        cur.execute(file.read())
+    conn.commit()
+    print("Initialized the database.")
+```
 
-Type: `DELETE from entries;`  Again, note the semicolon!
+The special part to pay attention to is the `@app.cli.command("initdb")` part.  This makes it so the web app will
+recognize the `initdb` command on the command line.
 
-When you are done with SQL, type `\q` to quit the SQL program and bring you back to Linux.
-
-
-
+To test it out, do the following:
+- In the console area (the black-and-white text area) click "Shell" to get us to the command line.
+- Type `export FLASK
