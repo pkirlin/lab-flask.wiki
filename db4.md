@@ -45,7 +45,7 @@ def browse():
 ```
 ## Test this out 
 
-Use a browser to visit `YOUR-URL/browse.  You should see your blog entries!
+Use a browser to visit `YOUR-URL/browse`.  You should see your blog entries!
 
 ![IMAGE HERE](https://github.com/pkirlin/lab-flask/blob/master/flask2/blog-entries.png?raw=true)
 
@@ -61,7 +61,7 @@ Inside the loop, we mingle HTML code with variable insertions using double curly
 Some explanation is warranted for the `else` part after the for loop.  You may have not seen `else` attached to a for loop before.  What this means is that if the for loop never executed (there were zero entries), then the else block runs.  If the for loop runs at least once, the else block is skipped.  So we use the else block to print out a message saying the blog is empty.
 
 ### Testing the empty blog case.
-To see what happens when the blog is empty, go to the command line and stop Flask with Control-C.  Then type `flask initdb` to reset the database.  Then restart Flask with `flask run`.  If you visit http://blahblah.appspot.com/browse, you should see the empty blog message.  Now go back to the command line and re-populate the database with `flask populate`.  Back in the web browser, reloading will bring back the list of blog entries.
+To see what happens when the blog is empty, click the "stop" button to stop the web app.  Then in the shell, type `flask initdb` to reset the database.  Then restart Flask with the green run button.  If you visit YOUR-URL/browse, you should see the empty blog message.  Now go back to the command line and re-populate the database with `flask populate`.  Back in the web browser, reloading will bring back the list of blog entries.
 
 ## Enhancing formatting
 
