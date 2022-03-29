@@ -24,7 +24,7 @@ Suggested steps:
 - Changing the route:
   - Remove the second step.
   - In step 1, the only change to make is to change render_template to use delete.html instead of edit.html
-  - In step 2 (our version of edit's step 3), modify the UPDATE into a DELETE.  You only need one question  mark in the SQL statement.  Don't forget the `db.commit()!`.  Make sure render_template uses delete.html
+  - In step 2 (our version of edit's step 3), modify the UPDATE into a DELETE.  You only need one question  mark in the SQL statement.  Don't forget the `conn.commit()!`.  Make sure render_template uses delete.html
 - Changing delete.html
   - Remove the second step.
   - In step 1, the only change to make is to change the "step" hidden field to "delete_entry."
