@@ -27,8 +27,8 @@ First, add a route:
 def edit():
     # Step 1, display form to select which entry to edit
     if "step" not in request.form:
-        db = get_db()
-        cursor = db.cursor()
+        conn = get_db()
+        cursor = conn.cursor()
         cursor.execute('select id, date, title, content from entries order by date')
         rowlist = cursor.fetchall()
         return render_template('edit.html', step="display_entries", entries=rowlist)
@@ -49,7 +49,7 @@ def edit():
             <table border="1">
             <tr><td></td><td>Date</td><td>Title</td></tr>
             {% for entry in entries %}
-                <tr><td><input type="radio" name="postid" value="{{entry.id}}"></td>
+                <tr><td><input type="radio" name="postid" value="{{ entry.id }}"></td>
                 <td>{{ entry.date }}</td><td>{{ entry.title }}</td></tr>
             {% endfor %}
             </table>
@@ -67,7 +67,7 @@ def edit():
 ```
 Read this code over carefully.  You only major difference between step 1 of edit and our previous browse functionality is that on the webpage, we use a table instead of a list.  In the table, we have radio buttons from which we can choose the blog post we want to edit.
 
-**Note** that the way the HTML form communicates back to the server which blog post we want is through the blog post ID, which we know is the primary key of the entries table.  Specifically, look how the radio button uses a variable called postid and the value is {{entry.id}}, which we know is a blog post ID from the entries table.  
+**Note** that the way the HTML form communicates back to the server which blog post we want is through the blog post ID, which we know is the primary key of the entries table.  Specifically, look how the radio button uses a variable called postid and the value is {{ entry.id }}, which we know is a blog post ID from the entries table.  
 
 ## Flask/HTML for step 2
 
@@ -79,8 +79,8 @@ def edit():
     debug("form data=" + str(request.form))
     # Step 1, display form to select which entry to edit
     if "step" not in request.form:
-        db = get_db()
-        cursor = db.cursor()
+        conn = get_db()
+        cursor = conn.cursor()
         cursor.execute('select id, date, title, content from entries order by date')
         rowlist = cursor.fetchall()
         return render_template('edit.html', step="display_entries", entries=rowlist)
@@ -88,8 +88,8 @@ def edit():
     # Step 2, get postID from form, SELECT this post from the db, and display
     # a form to edit that post.    
     elif request.form["step"] == "make_edits":
-        db = get_db()
-        cursor = db.cursor()
+        conn = get_db()
+        cursor = conn.cursor()
         # get the postID from the form
         postid = int(request.form["postid"])
         debug("Using postid=" + str(postid))
@@ -173,7 +173,7 @@ WHERE id=[our post id]",
 
 Note that UPDATE will not complain if we change an attribute to the same value it already has.  For instance, if the user chooses to edit the content of a blog post but not the title, we can still update the title to the same value it already has with no issues.  UPDATE will even work if all the values stay the same as they already are.
 
-Here's our final Flask route and HTML template edit.html:  **[exercise below]**
+Here's our final Flask route and HTML template `edit.html`:  **[exercise below]**
 
 ```python
 @app.route("/edit", methods=['get', 'post'])
@@ -181,8 +181,8 @@ def edit():
     debug("form data=" + str(request.form))
     # Step 1, display form to select which entry to edit
     if "step" not in request.form:
-        db = get_db()
-        cursor = db.cursor()
+        conn = get_db()
+        cursor = conn.cursor()
         cursor.execute('select id, date, title, content from entries order by date')
         rowlist = cursor.fetchall()
         return render_template('edit.html', step="display_entries", entries=rowlist)
@@ -190,8 +190,8 @@ def edit():
     # Step 2, get postID from form, SELECT this post from the db, and display
     # a form to edit that post.    
     elif request.form["step"] == "make_edits":
-        db = get_db()
-        cursor = db.cursor()
+        conn = get_db()
+        cursor = conn.cursor()
         # get the postID from the form
         postid = int(request.form["postid"])
         debug("Using postid=" + str(postid))
@@ -206,8 +206,8 @@ def edit():
         
     # Step 3, user has changed post, now update the DB with changes
     elif request.form["step"] == "update_database":
-        db = get_db()
-        cursor = db.cursor()
+        conn = get_db()
+        cursor = conn.cursor()
         
         # get the postID from the form
         postid = int(request.form["postid"])
@@ -233,7 +233,7 @@ edit.html:
             <table border="1">
             <tr><td></td><td>Date</td><td>Title</td></tr>
             {% for entry in entries %}
-                <tr><td><input type="radio" name="postid" value="{{entry.id}}"></td>
+                <tr><td><input type="radio" name="postid" value="{{ entry.id }}"></td>
                 <td>{{ entry.date }}</td><td>{{ entry.title }}</td></tr>
             {% endfor %}
             </table>
@@ -343,70 +343,16 @@ Solution below:
 
 .
 
-blog.py:
+`main.py:`
 ```python
-# Blog Flask application
-
-import os
-import psycopg2
-import psycopg2.extras
-from flask import Flask, request, render_template, g
-
-# PostgreSQL IP address
-IP_ADDR = "your IP Address"
-
-# Create the application
-app = Flask(__name__)
-
-####################################################
-# Routes
-
-@app.route("/")
-def homepage():
-    return render_template("home.html")
-
-@app.route("/dump")
-def dump_entries():
-    db = get_db()
-    cursor = db.cursor()
-    cursor.execute('select id, date, title, content from entries order by date')
-    rows = cursor.fetchall()
-    output = ""
-    for r in rows:
-        debug(str(dict(r)))
-        output += str(dict(r))
-        output += "\n"
-
-@app.route("/browse")
-def browse():
-    db = get_db()
-    cursor = db.cursor()
-    cursor.execute('select id, date, title, content from entries order by date')
-    rowlist = cursor.fetchall()
-    return render_template('browse.html', entries=rowlist)
-
-@app.route("/write", methods=['get', 'post'])
-def write():
-    # Step 1, display form
-    if "step" not in request.form:     
-        return render_template('write.html', step="compose_entry")
-    
-    # Step 2, add blog post to database.
-    elif request.form["step"] == "add_entry":
-        db = get_db()
-        cursor = db.cursor()
-        cursor.execute("insert into entries (title, content) values (%s, %s)",
-                   [request.form['title'], request.form['content']])
-        db.commit()
-        return render_template("write.html", step="add_entry")
 
 @app.route("/edit", methods=['get', 'post'])
 def edit():
     debug("form data=" + str(request.form))
     # Step 1, display form to select which entry to edit
     if "step" not in request.form:
-        db = get_db()
-        cursor = db.cursor()
+        conn = get_db()
+        cursor = conn.cursor()
         cursor.execute('select id, date, title, content from entries order by date')
         rowlist = cursor.fetchall()
         return render_template('edit.html', step="display_entries", entries=rowlist)
@@ -414,8 +360,8 @@ def edit():
     # Step 2, get postID from form, SELECT this post from the db, and display
     # a form to edit that post.    
     elif request.form["step"] == "make_edits":
-        db = get_db()
-        cursor = db.cursor()
+        conn = get_db()
+        cursor = conn.cursor()
         # get the postID from the form
         postid = int(request.form["postid"])
         debug("Using postid=" + str(postid))
@@ -430,8 +376,8 @@ def edit():
         
     # Step 3, user has changed post, now update the DB with changes
     elif request.form["step"] == "update_database":
-        db = get_db()
-        cursor = db.cursor()
+        conn = get_db()
+        cursor = conn.cursor()
         
         # get the postID from the form
         postid = int(request.form["postid"])
@@ -452,68 +398,6 @@ def edit():
         db.commit()
         return render_template("edit.html", step="update_database")
 
-#####################################################
-# Database handling 
-  
-def connect_db():
-    """Connects to the database."""
-    debug("Connecting to DB.")
-    conn = psycopg2.connect(host=IP_ADDR, user="postgres", password="rhodes", dbname="blogdb", 
-        cursor_factory=psycopg2.extras.DictCursor)
-    return conn
-    
-def get_db():
-    """Opens a new database connection if there is none yet for the
-    current application context.
-    """
-    if not hasattr(g, 'pg_db'):
-        g.pg_db = connect_db()
-    return g.pg_db
-    
-@app.teardown_appcontext
-def close_db(error):
-    """Closes the database automatically when the application
-    context ends."""
-    debug("Disconnecting from DB.")
-    if hasattr(g, 'pg_db'):
-        g.pg_db.close()
-
-######################################################
-# Command line utilities 
-        
-def init_db():
-    db = get_db()
-    with app.open_resource('schema.sql', mode='r') as f:
-        db.cursor().execute(f.read())
-    db.commit()
-
-@app.cli.command('initdb')
-def init_db_command():
-    """Initializes the database."""
-    print("Initializing DB.")
-    init_db()
-
-def populate_db():
-    db = get_db()
-    with app.open_resource('populate.sql', mode='r') as f:
-        db.cursor().execute(f.read())
-    db.commit()
-
-@app.cli.command('populate')
-def populate_db_command():
-    """Populates the database with sample data."""
-    print("Populating DB with sample data.")
-    populate_db()
-    
-    
-#####################################################
-# Debugging
-
-def debug(s):
-    """Prints a message to the screen (not web browser) 
-    if FLASK_DEBUG is set."""
-    if app.config['DEBUG']:
-        print(s)
 ```
 edit.html:
 ```html
