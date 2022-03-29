@@ -14,13 +14,21 @@ to build a very simple CRUD web app that lets you maintain a simple blog.
 
 ## Make sure the web app works out-of-the-box.
 
-The file `main.py` contains a basic web app in Flask.  Click the green "run" button and make sure it runs.
+- The file `main.py` contains a basic web app in Flask.  Click the green "run" button and make sure it runs.
+- The code is broken into a few sections.  At the very top is a section for the "routes," which you will remember are the Python
+functions that are connected to URLs.  Below that is a section for functions that will handle the database connection, a section
+for a debugging function, and a section that starts the Flask app running.
+
+## Database connection code
+
+- The Flask app comes with some basic code for handling the database connection.  There are three functions here, but for the moment,
+look at the `connect_db()` function.   Edit the function to use your username and password.  Ignore everything else for the moment.
 
 ## Write SQL code for creating tables
 
-Typically, Flask apps contain an initialization file called `schema.sql` that contains SQL commands that create the
+- Typically, Flask apps contain an initialization file called `schema.sql` that contains SQL commands that create the
 database tables needed.  
-Find the file called `schema.sql` in the code editor and put the following SQL in it:
+- Find the file called `schema.sql` in the code editor and put the following SQL in it:
 
 ```sql
 drop table if exists entries;
@@ -75,8 +83,9 @@ def init_db():
     """Clear existing data and create new tables."""
     conn = get_db()
     cur = conn.cursor()
-    with current_app.open_resource("schema.sql") as file:
-        cur.execute(file.read())
+    with current_app.open_resource("schema.sql") as file: # open the file
+        alltext = file.read() # read all the text
+        cur.execute(alltext) # execute all the SQL in the file
     conn.commit()
     print("Initialized the database.")
 ```
@@ -86,4 +95,8 @@ recognize the `initdb` command on the command line.
 
 To test it out, do the following:
 - In the console area (the black-and-white text area) click "Shell" to get us to the command line.
-- Type `export FLASK
+- Type `export FLASK_APP=main`
+  - This tells Flask which Python file holds our code (main.py)
+- Type `flask initdb`.  This tells Flask to run the code tagged with the `@app.cli.command("initdb")` tag, which is the `init_db()`
+function.
+- The function runs, and you should see `Initialized the database.` Let me know if this doesn't work.
