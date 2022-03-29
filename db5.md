@@ -22,8 +22,8 @@ def write():
     
     # Step 2, add blog post to database.
     elif request.form["step"] == "add_entry":
-        db = get_db()
-        cursor = db.cursor()
+        conn = get_db()
+        cursor = conn.cursor()
         cursor.execute("insert into entries (title, content) values (%s, %s)",
                    [request.form['title'], request.form['content']])
         db.commit()
@@ -59,7 +59,7 @@ Let's analyze this in the order of the client/server requests.
 - Back on the server, Flask runs `write()` again, but now the form has been submitted, so `request.form["step"] == "add_entry"` is true.  We get our database connection, run a SQL INSERT query (explained further below), commit the results, then render the template again, but with a different step.
 - Back in the HTML template, our step is now `add_entry`, so we display a simple confirmation message.
 
-Note that at this point, you should be able to add blog entries in the web browser by going to ...appspot.com/write, and they should then show up at ...appspot.com/browse.  
+Note that at this point, you should be able to add blog entries in the web browser by going to YOUR-URL/write, and they should then show up at YOUR-URL/browse.  
 
 ## Explanation of SQL INSERT
 
@@ -71,14 +71,14 @@ Take a look at our INSERT statement from the Flask code:
 ```
 insert into entries (title, content) values (%s, %s)
 ```
-- Note that we are leaving out the "id" attribute of entries because SQLite fills it in for us automatically, as well as the date attribute.  In general,
+- Note that we are leaving out the "id" attribute of entries because PostgreSQL fills it in for us automatically, as well as the date attribute.  In general,
 when using SQL INSERT, if you leave out a column, SQL will either insert a NULL or the "default value" for that attribute.  When you create a table, you can optionally specify a default value other than NULL.
 - Also note that in the VALUES section, we are using `%s` symbols in place of literal strings for title and content.
 When running a query with Python's `execute()` function, you may optionally pass a list as the second argument to this function.  The number of question marks must match the number of items in the list.  Notice how we make a list of the
 form's title and content that were submitted from the client (`[request.form['title'], request.form['content']]`)
 and we pass this as the second argument.
 
-When this happens, SQLite will replace the `%s` part with corresponding entries from the list.  This is the appropriate way to get information from a form and use it in an SQL query.  **Never** use string concatenation or Python's string variable formatting/substitution to build an SQL query and from variables taken from a web form.  This leaves you open to an SQL injection attack.  See https://xkcd.com/327/.    Using the question mark substitution strategy "sanitizes" the values in the list passed to `execute()`.
+When this happens, SQLite will replace the `%s` part with corresponding entries from the list.  This is the appropriate way to get information from a form and use it in an SQL query.  **Never** use string concatenation or Python's string variable formatting/substitution to build an SQL query and from variables taken from a web form.  This leaves you open to an SQL injection attack.  See this [comic](https://xkcd.com/327/).    Using the question mark substitution strategy "sanitizes" the values in the list passed to `execute()`.
 
 ## You try it
 
@@ -87,14 +87,14 @@ which we could access both of these routes.
 
 ### Step 1
 
-Create a default route:
+Edit the `homepage` route:
 ```python
 @app.route("/")
 def homepage():
     return render_template('home.html')  
 ```
 Create a `home.html` webpage template with two hyperlinks.  One will take you go the `/browse` route, and the other
-will take you to `/write`.  Do not manually link them to ...appspot.com/browse and ...appspot.com/write.  Instead, use `url_for` to retrieve those URLs.
+will take you to `/write`.  Do not manually link them to `.../browse` and `.../write`.  Instead, use `url_for` to retrieve those URLs.
 
 Hint: use code like `<a href="{{ put something here }}">Browse entries</a>`
 
@@ -137,49 +137,9 @@ How to do it is below (but try yourself first!):
 
 .
 
-Here are all the files we have created so far:
-
-blog.py:
+Here are the edits we've made to our files:
+In `main.py`:
 ```python
-# Blog Flask application
-
-import os
-import psycopg2
-import psycopg2.extras
-from flask import Flask, request, render_template, g
-
-# PostgreSQL IP address
-IP_ADDR = "YOUR IP ADDRESS"
-
-# Create the application
-app = Flask(__name__)
-
-####################################################
-# Routes
-
-@app.route("/")
-def homepage():
-    return render_template("home.html")
-
-@app.route("/dump")
-def dump_entries():
-    db = get_db()
-    cursor = db.cursor()
-    cursor.execute('select id, date, title, content from entries order by date')
-    rows = cursor.fetchall()
-    output = ""
-    for r in rows:
-        debug(str(dict(r)))
-        output += str(dict(r))
-        output += "\n"
-
-@app.route("/browse")
-def browse():
-    db = get_db()
-    cursor = db.cursor()
-    cursor.execute('select id, date, title, content from entries order by date')
-    rowlist = cursor.fetchall()
-    return render_template('browse.html', entries=rowlist)
 
 @app.route("/write", methods=['get', 'post'])
 def write():
@@ -189,75 +149,13 @@ def write():
     
     # Step 2, add blog post to database.
     elif request.form["step"] == "add_entry":
-        db = get_db()
-        cursor = db.cursor()
+        conn = get_db()
+        cursor = conn.cursor()
         cursor.execute("insert into entries (title, content) values (%s, %s)",
                    [request.form['title'], request.form['content']])
         db.commit()
         return render_template("write.html", step="add_entry")
 
-#####################################################
-# Database handling 
-  
-def connect_db():
-    """Connects to the database."""
-    debug("Connecting to DB.")
-    conn = psycopg2.connect(host=IP_ADDR, user="postgres", password="rhodes", dbname="blogdb", 
-        cursor_factory=psycopg2.extras.DictCursor)
-    return conn
-    
-def get_db():
-    """Opens a new database connection if there is none yet for the
-    current application context.
-    """
-    if not hasattr(g, 'pg_db'):
-        g.pg_db = connect_db()
-    return g.pg_db
-    
-@app.teardown_appcontext
-def close_db(error):
-    """Closes the database automatically when the application
-    context ends."""
-    debug("Disconnecting from DB.")
-    if hasattr(g, 'pg_db'):
-        g.pg_db.close()
-
-######################################################
-# Command line utilities 
-        
-def init_db():
-    db = get_db()
-    with app.open_resource('schema.sql', mode='r') as f:
-        db.cursor().execute(f.read())
-    db.commit()
-
-@app.cli.command('initdb')
-def init_db_command():
-    """Initializes the database."""
-    print("Initializing DB.")
-    init_db()
-
-def populate_db():
-    db = get_db()
-    with app.open_resource('populate.sql', mode='r') as f:
-        db.cursor().execute(f.read())
-    db.commit()
-
-@app.cli.command('populate')
-def populate_db_command():
-    """Populates the database with sample data."""
-    print("Populating DB with sample data.")
-    populate_db()
-    
-    
-#####################################################
-# Debugging
-
-def debug(s):
-    """Prints a message to the screen (not web browser) 
-    if FLASK_DEBUG is set."""
-    if app.config['DEBUG']:
-        print(s)
 ```
 
 home.html:
