@@ -26,7 +26,7 @@ def write():
         cursor = conn.cursor()
         cursor.execute("insert into entries (title, content) values (%s, %s)",
                    [request.form['title'], request.form['content']])
-        db.commit()
+        conn.commit()
         return render_template("write.html", step="add_entry")
 ```
 
@@ -153,7 +153,7 @@ def write():
         cursor = conn.cursor()
         cursor.execute("insert into entries (title, content) values (%s, %s)",
                    [request.form['title'], request.form['content']])
-        db.commit()
+        conn.commit()
         return render_template("write.html", step="add_entry")
 
 ```
