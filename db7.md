@@ -14,7 +14,7 @@ Like UPDATE, DELETE needs a WHERE clause to tell it which rows to delete from th
 Using your `/edit` route and `edit.html` as guidance, try adding a `/delete` route and `delete.html` template that will let users delete blog posts.  
 
 Guide:
-- Deleting a blog post will be a two step process.  Like editing, the first step is to display a form letting the user select which blog post to delete.  You can basically copy-and-paste your first step from the edit route and the edit.html template.  The second step is doing the deleting.  For this, copy the *third* step from the edit route and edit.html and modify the SQL UPDATE statement into an SQL DELETE statement.  Just like in edit, you will use the postid as the variable to delete by.
+- Deleting a blog post will be a two step process.  Like editing, the first step is to display a form letting the user select which blog post to delete.  You can basically copy-and-paste your first step from the edit route and the `edit.html` template.  The second step is doing the deleting.  For this, copy the *third* step from the edit route and edit.html and modify the SQL UPDATE statement into an SQL DELETE statement.  Just like in edit, you will use the postid as the variable to delete by.
 - Let's call our two steps "display_entries" and "delete_entry."
 
 Suggested steps:
@@ -100,23 +100,23 @@ def delete():
     
     # Step 1, display form to select which entry to delete
     if "step" not in request.form:
-        db = get_db()
-        cursor = db.cursor()
+        conn = get_db()
+        cursor = conn.cursor()
         cursor.execute('select id, date, title, content from entries order by date')
         rowlist = cursor.fetchall()
         return render_template('delete.html', step="display_entries", entries=rowlist)
         
     # Step 2, user has changed post, now update the DB with changes
     elif request.form["step"] == "delete_entry":
-        db = get_db()
-        cursor = db.cursor()
+        conn = get_db()
+        cursor = conn.cursor()
         
         # get the postID from the form
         postid = int(request.form["postid"])
         
         # run our DELETE
         cursor.execute("delete from entries where id=%s", [postid])
-        db.commit()
+        conn.commit()
         return render_template("delete.html", step="delete_entry")
 ```
 delete.html:
