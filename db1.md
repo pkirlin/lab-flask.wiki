@@ -7,7 +7,7 @@ to build a very simple CRUD web app that lets you maintain a simple blog.
 
 ## To get started
 
-- On replit, fork the code for today [link](link).
+- On replit, fork the code for today (see link on class website).
 - You may want to open pgAdmin and connect to your database so that you can browse the tables manually, if necessary.
   Remember, the login details are host=`database.rhodescs.org`, username=[your Rhodes username], password=[same as username], database
   name = `practice`.
