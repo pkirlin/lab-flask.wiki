@@ -14,8 +14,8 @@ Add the following route to your `main.py` file.  I put it near the top, before a
 
 @app.route("/dump")
 def dump_entries():
-    db = get_db()
-    cursor = db.cursor()
+    conn = get_db()
+    cursor = conn.cursor()
     cursor.execute('select id, date, title, content from entries order by date')
     rows = cursor.fetchall()
     output = ""
