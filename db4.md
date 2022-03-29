@@ -24,20 +24,20 @@ First, let's create a new HTML template (our first one for the blog!).  Inside t
 
 To be clear, our directory structure now looks like
 ```
-blog/
-+-- blog.py
+Files
++-- main.py
 +-- schema.sql
 +-- populate.sql
 +-- templates/
     +-- browse.html
 ```
 
-Let's also add a new route to our `blog.py` code:
+Let's also add a new route to our `main.py` code:
 ```python
 @app.route("/browse")
 def browse():
-    db = get_db()
-    cursor = db.cursor()
+    conn = get_db()
+    cursor = conn.cursor()
     cursor.execute('select id, date, title, content from entries order by date')
     rowlist = cursor.fetchall()
     return render_template('browse.html', entries=rowlist)
@@ -45,7 +45,7 @@ def browse():
 ```
 ## Test this out 
 
-Use web preview to visit http://blahblah.appspot.com/browse.  You should see your blog entries!
+Use a browser to visit `YOUR-URL/browse.  You should see your blog entries!
 
 ![IMAGE HERE](https://github.com/pkirlin/lab-flask/blob/master/flask2/blog-entries.png?raw=true)
 
