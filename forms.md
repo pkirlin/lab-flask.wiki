@@ -14,19 +14,21 @@ Normally, when we use HTML forms, we will need two complete rounds of request-re
 The reason is that the first request the web browser makes will be for the server to send back the HTML code with the (blank) form.  Then the user fills out the form, presses the Submit button, and then a second request is made to the server, including the contents of the form, and a second response is generated, this time usually by processing the form
 and sending back some kind of webpage indicating the result.
 
-This is analogous to going to Rhodes Express and filling out paperwork there.  First you walk up to the desk and ask
+This is analogous to going to Rhodes Express and filling out paperwork there (not that anyone does this anymore).  
+First you walk up to the desk and ask
 for a specific form (Request #1).  The form is handed back to you, blank (Response #1).  You then fill out the form
-and hand it in (Request #2).  The person behind the desk then response in an appropriate way, for instance, by saying "We will process this form ASAP," or "This form is filled out incorrectly" (Response #2). 
+and hand it to the person behind the desk (Request #2).  The person behind the desk then responds in an appropriate way, for instance, by saying "We will process this form ASAP," or "This form is filled out incorrectly" (Response #2). 
  
-The second complication is that HTTP (Hypertext Transfer Protocol), the set of standards that web browsers and web servers use to talk to each other, is *stateless*.  That means that by default, when your web browser makes multiple requests of a web server, there is no way to maintain a set of variables automatically between the first and second request-response cycles.  It's like having a conversation with a person where you have to constantly remind them the subject that you are talking about.  
+The second complication is that HTTP (Hypertext Transfer Protocol), the set of standards that web browsers and web servers use to talk to each other, is *stateless*.  That means that by default, when your web browser makes multiple requests of a web server, there is no way to maintain a set of variables automatically between the first and second request-response cycles.  It's like having a conversation with a person where you have to constantly remind them of the subject that you are talking about.  
 
-There are a number of technologies that have been developed to get around this problem (cookies is the best known one), and we will see how to use them later.  For now, just remember that every time you want to send information to the web server, it will have forgotten any previous information you sent.
+There are a number of technologies that have been developed to get around this problem (web browser cookies is the best known one), and we will see how to use them later.  For now, just remember that every time you want to send information to the web server, it will have *forgotten* any previous information you sent.
 
 ## Our first form
 
-We will see how to create a form that lets the user generate random numbers between 1 and a number they choose.
+We will see how to create a form that lets the user calculate the sum of two numbers.  Very simple of course, but we have to start
+somewhere. 
 
-First we will create the HTML template.  Make a new HTML template or edit your old one for `random.html`:
+First we will create the HTML template.  Make a new HTML template called `calculator.html`:
 
 ```html
 <html>
