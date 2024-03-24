@@ -32,7 +32,7 @@ It is a big pain to write HTML code and Python code in the same file.  This is e
 
 - Let's examine the HTML template first.
 - The HTML templates is literally just HTML code.  You can put any HTML code in an HTML template.  You can also put
-/variables/ in an HTML template, surrounded by double sets of curly braces.  Variables are not part of HTML; they are a
+*variables* in an HTML template, surrounded by double sets of curly braces.  Variables are not part of HTML; they are a
 concept that the Flask template engine uses.  
 
 - Now let's examine the Python code.
