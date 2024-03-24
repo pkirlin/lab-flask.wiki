@@ -329,6 +329,7 @@ Check your answer below when you're done.
 .
 
 .
+random2.html:
 ```html
 <html>
     <head>
@@ -349,6 +350,7 @@ Check your answer below when you're done.
 </html>
 ```
 
+main.py:
 ```python
 @app.route("/random_number2", methods=['get', 'post'])
 def random_number2():
