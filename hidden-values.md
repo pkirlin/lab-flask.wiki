@@ -33,9 +33,6 @@ very forgetful, so the client has already forgotten what semester was picked in 
 them explicitly, however.  This is done by having the server, when it generates the HTML form for the list of departments, also include a hidden field in the HTML form that includes the name of the semester.  Hidden fields are invisible to the user of the website but they are submitted just like regular fields.
 
 
-
-
-
 ## Sample use, part 1.
 
 Try this code, which uses hidden fields to allow the user to resubmit the random number generator as many times in a row
@@ -59,9 +56,11 @@ Change random2.html to:
     {% else %}
         Your random number is {{ number }}.
         As a reminder, your desired range was between {{ low }} and {{ high }}.<br>
+        <form action="{{ url_for('random_number2') }}" method="post">
         <input type="submit" value="Generate another number with same range.">
         <input type="hidden" name="lowerlim" value="{{ low }}">
         <input type="hidden" name="upperlim" value="{{ high }}">
+        </form>
     {% endif %}
 </body>
 </html>
@@ -71,44 +70,45 @@ And change the Python route to:
 
 ```python
 @app.route("/random", methods=['get', 'post'])
-def pick_number():
+def random_number2():
     if "upperlim" not in request.form:
-        return render_template("random.html")
+        return render_template("random2.html")
     else:
-        upper = int(request.form['upperlim'])
         lower = int(request.form['lowerlim'])
+        upper = int(request.form['upperlim'])
         n = random.randint(lower, upper)
-        return render_template("random.html", number=n, low=lower, high=upper)
+        return render_template("random2.html", number=n, low=lower, high=upper)
 ```
 
-Make sure you understand this code before continuing below.
+Run the webpage that uses the code above, and generate a bunch of random numbers.
+Make sure you understand this code before continuing below.  **IF IT DOESN'T MAKE SENSE, ASK ME FOR CLARIFICATION.**
 
 ## You try it
 
 Modify the code above so whenever a random number is generated, it also tells you how many times you have generated
 a number with those upper/lower limits in a row.  In other words, when the user first comes to the webpage, they should
 be able to enter their upper/lower limits.  Then they hit submit, it shows a random number, and also a message that says
-"You've generate 1 number."  Then they hit submit again and it shows another random number, but the message has changed to
-2.  And so on.
+"You've generated 1 number(s)."  Then they hit submit again and it shows another random number, but the message has changed to
+"You've generated 1 number(s)." And so on.
 
 How to do it:
 - We will use a variable called `times` in our HTML template to store the number of times a number has been generated.
-- Edit your HTML template first.  Add a hidden field to the part of the template that runs before the user has picked 
-their limits:
+- Edit your HTML template first.  Add a hidden field to the part of the template that runs *before the user has picked 
+their limits*:
 ```html
 <input type="hidden" name="times" value="0">
 ```
 - This way, when the form is submitted for the first time, a variable called `times` is created whose value is zero.
-- In the second part of the template (the part that runs after limits have been picked), add this to the form:
+- In the second part of the template (the part that runs *after limits have been picked*), add this to the form:
 ```html
 <input type="hidden" name="times" value="{{ times }}">
 ```
-- What this does is make it so the HTML template (1) expects Flask to send it a variable called times, and (2) the HTML template will pass the same `times` variable right back whenever the form is submitted.
-- **What you should do** is edit the Python program to make the following changes: 
+- What this does is make it so the HTML template (1) expects Flask to send it a variable called `times`, and (2) the HTML template will pass the same `times` variable right back whenever the form is submitted.
+- **What you need to do** is edit the Python program to make the following changes: 
   - Make the second part of the program capture the `times` variable from the form.
   - Increment the variable and send it back to the HTML template through a keyword argument in `render_template`.
 
-Try it out!  If you give up, look below.
+Try it out!  If you get stuck, ask me for help.  If after trying a lot, you still can't get it, look below.
 .
 
 .
@@ -165,46 +165,47 @@ Try it out!  If you give up, look below.
 
 .
 
+random2.html:
 ```html
 <html>
-  <head>
-    <title>Random</title>
-  </head>
+    <head>
+      <title>Random numbers</title>
+    </head>
 <body>
-  <h1>Random numbers are fun!</h1>  
-  <form action="{{ url_for('pick_number') }}" method="post">
-
-  {% if number is not defined %}
-    Pick a lower limit: <input type="text" name="lowerlim"><br>
-    Pick an upper limit: <input type="text" name="upperlim"><br>
-    <input type="hidden" name="times" value="0">
-    <input type="submit" value="Generate Number">
-  {% else %}
-    Your random number is: {{ number }}.<br>
-    As a reminder, your desired range was between {{low}} and {{high}}.<br>
-    You have generated {{ times }} random numbers.<br>
-    <input type="submit" value="Generate another number with same range.">
-    <input type="hidden" name="lowerlim" value="{{ low }}">
-    <input type="hidden" name="upperlim" value="{{ high }}">
-    <input type="hidden" name="times" value="{{ times }}">
-  {% endif %}
-
-  </form>
+    <h1>Random number generator</h1>
+    {% if number is not defined %}
+        <form action="{{ url_for('random_number2') }}" method="post">
+        Enter an lower limit: <input type="text" name="lowerlim"><br>
+        Enter an lower limit: <input type="text" name="upperlim"><br>
+        <input type="hidden" name="times" value="0">
+        <input type="submit" value="Generate number">
+        </form>
+    {% else %}
+        Your random number is {{ number }}.<br>
+        As a reminder, your desired range was between {{ low }} and {{ high }}.<br>
+        You have generated {{ times }} random number(s).<br>
+        <form action="{{ url_for('random_number2') }}" method="post">
+        <input type="submit" value="Generate another number with same range.">
+        <input type="hidden" name="lowerlim" value="{{ low }}">
+        <input type="hidden" name="upperlim" value="{{ high }}">
+        <input type="hidden" name="times" value="{{ times }}">
+        </form>
+    {% endif %}
 </body>
 </html>
 ```
 
 ```python
-@app.route("/random", methods=['get', 'post'])
-def pick_number():
+@app.route("/random_number2", methods=['get', 'post'])
+def random_number2():
     if "upperlim" not in request.form:
-        return render_template("random.html")
+        return render_template("random2.html")
     else:
-        upper = int(request.form['upperlim'])
         lower = int(request.form['lowerlim'])
+        upper = int(request.form['upperlim'])
         times = int(request.form['times'])
         n = random.randint(lower, upper)
-        return render_template("random.html", number=n, low=lower, high=upper, times=times+1)
+        return render_template("random2.html", number=n, low=lower, high=upper, times=times+1)
 ```
 
 Note that this is not the only way you could have done this.  You could also have put `times=0` as a keyword argument
