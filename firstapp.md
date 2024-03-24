@@ -21,7 +21,7 @@ app = Flask(__name__)
 ### Routes
 @app.route("/")
 def index():
-  return "Hello, world!"  # Whatever is returned from the function is sent to the browser and displayed.
+    return "Hello, world!"  # Whatever is returned from the function is sent to the browser and displayed.
 
 ### Start flask
 if __name__ == "__main__":
@@ -65,7 +65,7 @@ simultaneously, or even multiple copies of the same function running simultaneou
 
 - Go back to the code editor and add a second route to your program:
 - At the top of your program, add the following imports:
-```
+```python
 import random
 from datetime import datetime
 import pytz
@@ -92,9 +92,7 @@ the '/' to '/time' and reload the page.  You should see the current time.
 
 ## Debugging
 
-When you have a bug in your app, it doesn't crash the same way a regular Python program does, because Flask tries to keep
-the webserver running at all costs.  If you have turned debugging on (with the FLASK_ENV) setting, then errors will
-appear in the web browser.  
+When you have a bug in your app, you will see the error in the console below the code-editing window.
 
 Try this:
 
