@@ -4,7 +4,7 @@ It is a big pain to write HTML code and Python code in the same file.  This is e
 
 ## Making a HTML template
 
-- Go into the "templates" folder in replit.
+- Go into the "templates" folder in replit.  You will find this folder along the left-hand bar where all the files are displayed.  You can click on the folder itself, and then click "add a file" underneath "templates."
 - Create a new file inside called `time.html`.  This file must be saved in your templates directory.  Add the following code:
 
 ```html
@@ -19,11 +19,11 @@ It is a big pain to write HTML code and Python code in the same file.  This is e
 </html>
 ```
 
-- In `main.py`, change your import Flask line to `from flask import Flask, render_template`.
+- In `main.py`, change your `import Flask` line to `from flask import Flask, render_template`.
 
 - Remove the "return" statement from your "time" route, and replace it with the following line:
 ```python
-  return render_template("time.html", timestring=timestring)
+    return render_template("time.html", timestring=timestring)
 ```
 
 - Save and reload the time webpage.
@@ -48,11 +48,14 @@ or `timestring=a + b`, provided `a` and `b` were string variables we could conca
 
 ## You try it
 
-- Create a new HTML template called `random.html` that will display text like: "Your random number is" and then put
-a template variable called ``{{ number }}``.
-- Add a new route to your Flask app (**don't call it `random()`!**) that will use this HTML template to display a random number between 1 and 10.
-You will need to `import random` and then call `random.randint(1, 10)`.
-- Scroll down for the answer if you get stuck:
+- Create a new HTML template called `random.html` that will display a randomly generated number.  The template should 
+contain some HTML like `time.html` does, along with some text like "Your random number is" followed by a template
+called ``{{ number }}``.
+- Add a new route to your Flask app called `/random_number`) linked to a Python function called `random_number()` (**don't call it `random()` because that's the built-in function for generating random numbers that we will need in a minute!**).  Write code in this
+route that will use the `random.html` HTML template to display a random number between 1 and 10.
+You will need to `import random` in your Python code and then call `random.randint(1, 10)` inside your `random_number()` function, then
+send the newly-generated random number to the HTML template.  **Reload the page a few times to see different random numbers each time!**
+- Scroll down for the answer if you get stuck:  (TRY IT YOURSELF FIRST!!!)
 
 .
 
@@ -68,7 +71,13 @@ You will need to `import random` and then call `random.randint(1, 10)`.
 
 .
 
-..
+.
+
+.
+
+.
+
+.
 
 .
 
@@ -78,7 +87,13 @@ You will need to `import random` and then call `random.randint(1, 10)`.
 
 .
 
-..
+.
+
+.
+
+.
+
+.
 
 .
 
@@ -88,7 +103,13 @@ You will need to `import random` and then call `random.randint(1, 10)`.
 
 .
 
-..
+.
+
+.
+
+.
+
+.
 
 .
 
@@ -98,27 +119,9 @@ You will need to `import random` and then call `random.randint(1, 10)`.
 
 .
 
-..
-
 .
 
 .
-
-.
-
-.
-
-..
-
-.
-
-.
-
-.
-
-.
-
-..
 
 .
 
@@ -132,19 +135,19 @@ You will need to `import random` and then call `random.randint(1, 10)`.
 
 ```html
 <html>
-  <head>
-    <title>Random</title>
-  </head>
-  <body>
-    <h1>Random numbers are fun!</h1>
-    Your random number is: {{ number }}
-  </body>
+    <head>
+        <title>Random numbers</title>
+    </head>
+    <body>
+        <h1>Random number generator</h1>
+        The random number is {{ number }}.
+    </body>
 </html>
 ```
 
 ```python
-@app.route("/random")
-def pick_number():
+@app.route("/random_number")
+def random_number():
     n = random.randint(1, 10)
     return render_template("random.html", number=n)
 ```
