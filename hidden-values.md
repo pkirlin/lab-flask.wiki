@@ -1,6 +1,6 @@
 # Maintaining state with hidden fields in forms
 
-It is common to need to break a form up into multiple pieces from time-to-time.  This is often done when the second page of the form depends on information submitted on the first page.  For example, consider the schedule of classes that BannerWeb displays.  The first form asks you to pick a semester, then you hit submit, then the next page asks for the department to list classes for, then you hit submit again, then you get a list of classes for that semester and department combination.
+It is common to need to break a form up into multiple pieces from time-to-time.  This is often done when the second page of the form depends on information submitted on the first page.  This is less common than it used to be (because we have JavaScript now), but imagine the way Bannerweb used to work, which is the following:   The first form asks you to pick a semester, then you hit submit, then the next page asks for the department to list classes for, then you hit submit again, then you get a list of classes for that semester and department combination.
 
 Here is the exchange of information between browser (the client) and the server:
 
@@ -32,43 +32,42 @@ One solution to this problem is to have the server, in its first response to the
 very forgetful, so the client has already forgotten what semester was picked in the previous step.  The server can remind
 them explicitly, however.  This is done by having the server, when it generates the HTML form for the list of departments, also include a hidden field in the HTML form that includes the name of the semester.  Hidden fields are invisible to the user of the website but they are submitted just like regular fields.
 
-## Setup
 
-Begin by changing the flask import line to:
-```
-from flask import Flask, render_template, request
-```
+
+
 
 ## Sample use, part 1.
 
 Try this code, which uses hidden fields to allow the user to resubmit the random number generator as many times in a row
 as they want, using the same values.  Note that you don't need any changes to your Python code, only the HTML code.
 
+Change random2.html to:
+
 ```html
 <html>
-  <head>
-    <title>Random</title>
-  </head>
+    <head>
+      <title>Random numbers</title>
+    </head>
 <body>
-  <h1>Random numbers are fun!</h1>
-  <form action="{{ url_for('pick_number') }}" method="post">
-
-  {% if number is not defined %}
-    Pick a lower limit: <input type="text" name="lowerlim"><br>
-    Pick an upper limit: <input type="text" name="upperlim"><br>
-    <input type="submit" value="Generate Number">
-  {% else %}
-    Your random number is: {{ number }}.<br>
-    As a reminder, your desired range was between {{ low }} and {{ high }}.<br>
-    <input type="submit" value="Generate another number with same range.">
-    <input type="hidden" name="lowerlim" value="{{ low }}">
-    <input type="hidden" name="upperlim" value="{{ high }}">
-  {% endif %}
-
-  </form>
+    <h1>Random number generator</h1>
+    {% if number is not defined %}
+        <form action="{{ url_for('random_number2') }}" method="post">
+        Enter an lower limit: <input type="text" name="lowerlim"><br>
+        Enter an lower limit: <input type="text" name="upperlim"><br>
+        <input type="submit" value="Generate number">
+        </form>
+    {% else %}
+        Your random number is {{ number }}.
+        As a reminder, your desired range was between {{ low }} and {{ high }}.<br>
+        <input type="submit" value="Generate another number with same range.">
+        <input type="hidden" name="lowerlim" value="{{ low }}">
+        <input type="hidden" name="upperlim" value="{{ high }}">
+    {% endif %}
 </body>
 </html>
 ```
+
+And change the Python route to:
 
 ```python
 @app.route("/random", methods=['get', 'post'])
