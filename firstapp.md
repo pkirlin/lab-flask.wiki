@@ -86,6 +86,7 @@ def time():
 - Back in the browser, change the URL from `/` to `/time`.  That is, in the web browser section of replit where you see the "Hello world"
 webpage, there should be a URL (address) bar that begins with `{...}.replit.dev` and then a window that only has a `/` in it.  Change
 the '/' to '/time' and reload the page.  You should see the current time.
+<BR><img src=addressbar.png><br>
   - If you want, you can click the green `{...}` part to load the webpage in a separate tab outside of the replit window.
 - The time is static in the browser; it doesn't change unless you reload the page.  Remember, when you load the page, Flask runs the `time()` function to get the current time, and returns it. 
 - This example illustrates how you can use HTML code as well in Flask.
