@@ -55,7 +55,7 @@ called ``{{ number }}``.
 route that will use the `random.html` HTML template to display a random number between 1 and 10.
 You will need to `import random` in your Python code and then call `random.randint(1, 10)` inside your `random_number()` function, then
 send the newly-generated random number to the HTML template.  **Reload the page a few times to see different random numbers each time!**
-- **Every time you change the python/html code, you will need to stop and re-run the Flask app (big green button).
+- **Every time you change the python/html code, you will need to stop and re-run the Flask app (big green button).**
 - Scroll down for the answer if you get stuck:  (TRY IT YOURSELF FIRST!!!)
 
 .
