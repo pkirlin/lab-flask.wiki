@@ -78,7 +78,7 @@ text-based.  However, Flask has a mechanism where we can run the web app from th
 
 Add the following code to the "database handling" section of `main.py`:
 ```python
-@app.cli.command("initdb")
+@app.cli.command("init")
 def init_db():
     """Clear existing data and create new tables."""
     conn = get_db()
@@ -87,16 +87,16 @@ def init_db():
         alltext = file.read() # read all the text
         cur.execute(alltext) # execute all the SQL in the file
     conn.commit()
-    print("Initialized the database.")
+    print("Initialized the database and cleared tables.")
 ```
 
-The special part to pay attention to is the `@app.cli.command("initdb")` part.  This makes it so the web app will
-recognize the `initdb` command on the command line.
+The special part to pay attention to is the `@app.cli.command("init")` part.  This makes it so the web app will
+recognize the `init` command on the command line.
 
 To test it out, do the following:
 - In the console area (the black-and-white text area) click "Shell" to get us to the command line.
 - Type `export FLASK_APP=main`
   - This tells Flask which Python file holds our code (main.py)
-- Type `flask initdb`.  This tells Flask to run the code tagged with the `@app.cli.command("initdb")` tag, which is the `init_db()`
+- Type `flask init`.  This tells Flask to run the code tagged with the `@app.cli.command("init")` tag, which is the `init_db()`
 function.
 - The function runs, and you should see `Initialized the database.` Let me know if this doesn't work.
