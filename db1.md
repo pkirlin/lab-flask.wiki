@@ -9,7 +9,7 @@ to build a very simple CRUD web app that lets you maintain a simple blog.
 
 - On replit, fork the code for today (see link on class website).
 - You may want to open pgAdmin and connect to your database so that you can browse the tables manually, if necessary.
-  Remember, the login details are host=`database.rhodescs.org`, username=[your Rhodes username], password=[same as username], database
+  Remember, the login details are host=`dbclass.rhodescs.org`, username=[your Rhodes username], password=[same as username], database
   name = `practice`.
 
 ## Make sure the web app works out-of-the-box.
@@ -21,8 +21,8 @@ for a debugging function, and a section that starts the Flask app running.
 
 ## Database connection code
 
-- The Flask app comes with some basic code for handling the database connection.  There are three functions here, but for the moment,
-look at the `connect_db()` function.   Edit the function to use your username and password.  Ignore everything else for the moment.
+- The Flask app comes with some basic code for handling the database connection.  Edit the `DBUSER`/`DBPASS` lines at the top to use your
+username.
 
 ## Write SQL code for creating tables
 
@@ -61,7 +61,7 @@ Recall that during the Python/PostgreSQL (day 1) of this lab, we wrote Python co
 and have Python execute it.  The code basically looked like this:
 
 ```python
-conn = psycopg2.connect(host="database.rhodescs.org", user="", password="", dbname="practice")
+conn = psycopg2.connect(...)
 cur = conn.cursor()  # make a cursor (allows us to execute queries)
 
 file = open("schema.sql", "r") # open the file
