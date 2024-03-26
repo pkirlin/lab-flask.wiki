@@ -6,12 +6,9 @@ We have already seen how to use Python to run SQL commands from an external file
 
 First, we will add a route that will simply retrieve all the rows in our entries table and "dump" them to a webpage.  We say "dump" to mean that we're not going to make them look pretty --- we'll just use this for debugging.
 
-Add the following route to your `main.py` file.  I put it near the top, before all the database and command-line functions.
+Add the following route to your `main.py` file.  I put it near the top, underneath the `/` route.
 
 ```python
-####################################################
-# Routes
-
 @app.route("/dump")
 def dump_entries():
     conn = get_db()
@@ -23,7 +20,7 @@ def dump_entries():
         debug(str(dict(r)))
         output += str(dict(r))
         output += "\n"
-    return "<pre>" + output + "</pre>"
+    return "Should see database dump here:\n<pre>" + output + "</pre>"
 ```
 
 Notice how this route uses our `debug()` function to print things to the command-line (useful for debugging) as well as builds an output string using concatenation.  The `<pre>` tag is used in HTML for "pre-formatted" text, which means it preserves spacing and line breaks, which usually HTML ignores.  It's nice in this case for a quick piece of debugging code, which is what this dump route is.
