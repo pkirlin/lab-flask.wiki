@@ -108,7 +108,7 @@ def populate_db():
         alltext = file.read() # read all the text
         cur.execute(alltext) # execute all the SQL in the file
     conn.commit()
-    print("Populated DB with sample data.")
+    print("Populated database with sample data.")
 ```
 
 Verify the data has been added by using  the graphical pgAdmin tool to look at the entries table.
