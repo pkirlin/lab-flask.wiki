@@ -59,7 +59,7 @@ Let's analyze this in the order of the client/server requests.
 - Back on the server, Flask runs `write()` again, but now the form has been submitted, so `request.form["step"] == "add_entry"` is true.  We get our database connection, run a SQL INSERT query (explained further below), commit the results, then render the template again, but with a different step.
 - Back in the HTML template, our step is now `add_entry`, so we display a simple confirmation message.
 
-Note that at this point, you should be able to add blog entries in the web browser by going to YOUR-URL/write, and they should then show up at YOUR-URL/browse.  
+Note that at this point, you should be able to add blog entries in the web browser by going to the URL `/write`, and they should then show up at the URL `/browse`.  
 
 ## Explanation of SQL INSERT
 
@@ -87,19 +87,19 @@ which we could access both of these routes.
 
 ### Step 1
 
-Edit the `homepage` route:
+Edit the `homepage` route back in `main.py`:
 ```python
 @app.route("/")
-def homepage():
+def index():
     return render_template('home.html')  
 ```
 Create a `home.html` webpage template with two hyperlinks.  One will take you go the `/browse` route, and the other
-will take you to `/write`.  Do not manually link them to `.../browse` and `.../write`.  Instead, use `url_for` to retrieve those URLs.
+will take you to `/write`.  Do not manually link them to the `/browse` URL and the `/write` URL.  Instead, use `url_for()` to retrieve those URLs.
 
 Hint: use code like `<a href="{{ put something here }}">Browse entries</a>`
 
 ### Step 2
-To the bottom of the browse template, add a hyperlink to this new `home.html` page you just created.  This way, after a user clicks "browse," they can go back to the homepage when they have read all the entries.  Again, use `url_for`.
+To the bottom of the browse template, add a hyperlink to this new `home.html` page you just created.  This way, after a user clicks "browse," they can go back to the homepage when they have read all the entries.  Again, use `url_for()`.
 
 ### Step 3
 In the `write.html` template, add a hyperlink to the homepage that *only* appears after a blog entry has been submitted.  In other words, don't display it at the same time as the blank form; only have it show up on the notification page that says "Your post has been submitted."
