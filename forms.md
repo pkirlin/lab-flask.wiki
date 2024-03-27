@@ -339,8 +339,8 @@ random2.html:
     <h1>Random number generator</h1>
     {% if number is not defined %}
         <form action="{{ url_for('random_number2') }}" method="post">
-        Enter an lower limit: <input type="text" name="lowerlim"><br>
-        Enter an lower limit: <input type="text" name="upperlim"><br>
+        Enter a  lower limit: <input type="text" name="lowerlim"><br>
+        Enter an upper limit: <input type="text" name="upperlim"><br>
         <input type="submit" value="Generate number">
         </form>
     {% else %}
