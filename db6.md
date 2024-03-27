@@ -1,4 +1,4 @@
-Modifying blog entries with SQL UPDATE
+# Modifying blog entries with SQL UPDATE
 
 In this lesson we will create a new route to modify an existing blog post.  This will be done with the SQL UPDATE command.
 
@@ -270,7 +270,7 @@ edit.html:
 - First, add a link on the homepage for the `/edit` route (so you'll now have three links there: browse, write, and edit).
 - Add a checkbox to the form where the user can edit the blog post (step 2).  The checkbox should let the user choose if they want to update the date on the post to the current date, or keep the date of the original post.
 - Modify your Python code to obey the logic of the checkbox.
-- **hint** Use HTML code like: `<input type="checkbox" name="changedate" value="yes">`.  In Flask, use the test `if "changedate" in request.form:`  This will detect whether the checkbox was checked.  Because there's only one checkbox, we don't need to check if the value of the variable actually equals "yes," we can just check the variable exists.  If there were multiple checkboxes, each with the same name, then we would need to examine the variable values.
+- **Hint** Use HTML code like: `<input type="checkbox" name="changedate" value="yes">`.  In Flask, use the test `if "changedate" in request.form:`  This will detect whether the checkbox was checked.  Because there's only one checkbox, we don't need to check if the value of the variable actually equals "yes," we can just check whether the variable exists.  If there were multiple checkboxes, each with the same name, then we would need to examine the variable values.
 - **Hint 2**: Write two separate SQL UPDATES for this and use the test above to pick which one to use.  One query should be the same as the existing (old) query, and the new one should use the PostgreSQL `now()` function.  You can use `now()` in
 an UPDATE query like this (for example):
 
