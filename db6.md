@@ -59,7 +59,7 @@ def edit():
         {% else %}
             There are no entries.
             <p>
-            <a href="{{ url_for('homepage') }}">Back to homepage</a>
+            <a href="{{ url_for('index') }}">Back to homepage</a>
         {% endif %}
     {% endif %}
 </body>
@@ -127,7 +127,7 @@ edit.html:
         {% else %}
             There are no entries.
             <p>
-            <a href="{{ url_for('homepage') }}">Back to homepage</a>
+            <a href="{{ url_for('index') }}">Back to homepage</a>
         {% endif %}
     
     {% elif step == "make_edits" %}
@@ -243,7 +243,7 @@ edit.html:
         {% else %}
             There are no entries.
             <p>
-            <a href="{{ url_for('homepage') }}">Back to homepage</a>
+            <a href="{{ url_for('index') }}">Back to homepage</a>
         {% endif %}
     
     {% elif step == "make_edits" %}
@@ -259,7 +259,7 @@ edit.html:
     {% elif step == "update_database" %}
         Thanks for making your changes!
         <p>
-        <a href="{{ url_for('homepage') }}">Back to homepage</a>
+        <a href="{{ url_for('index') }}">Back to homepage</a>
     {% endif %}
 </body>
 </html>
@@ -424,7 +424,7 @@ edit.html:
         {% else %}
             There are no entries.
             <p>
-            <a href="{{ url_for('homepage') }}">Back to homepage</a>
+            <a href="{{ url_for('index') }}">Back to homepage</a>
         {% endif %}
     
     {% elif step == "make_edits" %}
@@ -441,7 +441,7 @@ edit.html:
     {% elif step == "update_database" %}
         Thanks for making your changes!
         <p>
-        <a href="{{ url_for('homepage') }}">Back to homepage</a>
+        <a href="{{ url_for('index') }}">Back to homepage</a>
     {% endif %}
 </body>
 </html>
