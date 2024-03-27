@@ -193,7 +193,7 @@ browse.html:
     {% else %}
         This blog is empty.
     {% endif %}
-    <a href="{{ url_for('homepage') }}">Back to homepage</a>
+    <a href="{{ url_for('index') }}">Back to homepage</a>
 </body>
 </html>
 ```
@@ -215,7 +215,7 @@ write.html:
     {% elif step == "add_entry" %}
         Your post has been submitted.
         <p>
-        <a href="{{ url_for('homepage') }}">Back to homepage</a>
+        <a href="{{ url_for('index') }}">Back to homepage</a>
     {% endif %}
 </body>
 </html>
