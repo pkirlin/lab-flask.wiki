@@ -69,7 +69,7 @@ Change random2.html to:
 And change the Python route to:
 
 ```python
-@app.route("/random", methods=['get', 'post'])
+@app.route("/random_number2", methods=['get', 'post'])
 def random_number2():
     if "upperlim" not in request.form:
         return render_template("random2.html")
