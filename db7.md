@@ -144,13 +144,13 @@ delete.html:
         {% else %}
             There are no entries.
             <p>
-            <a href="{{ url_for('homepage') }}">Back to homepage</a>
+            <a href="{{ url_for('index') }}">Back to homepage</a>
         {% endif %}
         
     {% elif step == "delete_entry" %}
         Entry has been deleted.
         <p>
-        <a href="{{ url_for('homepage') }}">Back to homepage</a>
+        <a href="{{ url_for('index') }}">Back to homepage</a>
     {% endif %}
 </body>
 </html>
